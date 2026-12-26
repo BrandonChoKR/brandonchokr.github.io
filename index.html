@@ -1,4 +1,104 @@
----
-layout: home
-# Index page
----
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포트폴리오</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#hero">PORTFOLIO</a>
+  <button class="nav__burger" id="burger" aria-label="메뉴" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="navLinks">
+    <a href="#about">소개</a>
+    <a href="#work">주요 업무</a>
+    <a href="#fit">핵심 역량</a>
+    <a href="#values">가치관</a>
+    <a href="#contact">연락처</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 id="headline"></h1>
+        <div class="hero__intro" id="intro"></div>
+        <div class="stats" id="stats"></div>
+        <ul class="bubbles" id="keywords"></ul>
+      </div>
+      <div class="badge">
+        <div class="badge__strap"></div>
+        <div class="badge__clip"></div>
+        <button class="badge__card" id="badge" aria-label="이력서 카드 뒤집기">
+          <div class="badge__face badge__front" id="badgeFront"></div>
+          <div class="badge__face badge__back" id="badgeBack"></div>
+        </button>
+      </div>
+    </div>
+    <div class="hero__band"></div>
+  </section>
+
+  <section class="sec sec--paper" id="about">
+    <div class="wrap">
+      <p class="eyebrow" data-slogan></p>
+      <h2 id="aboutTitle"></h2>
+      <p class="lead" id="aboutLead"></p>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="about__closing" id="aboutClosing"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <h2 id="workTitle"></h2>
+      <p class="lead" id="workLead"></p>
+      <div class="books" id="books"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="fit">
+    <div class="wrap">
+      <h2 id="fitTitle"></h2>
+      <p class="lead" id="fitLead"></p>
+      <ol class="fit" id="fitList"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="values">
+    <div class="wrap">
+      <h2 class="quote" id="quote"></h2>
+      <p class="lead" id="valuesBody"></p>
+      <div class="values" id="valuesList"></div>
+    </div>
+  </section>
+
+  <section class="closing" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-slogan></p>
+      <div class="closing__msg" id="contactMsg"></div>
+      <p class="closing__name" id="contactName"></p>
+      <div class="closing__links" id="contactLinks"></div>
+      <p class="closing__copy" id="copy"></p>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="modal">
+  <button class="modal__close" id="modalClose" aria-label="닫기">×</button>
+  <article class="ob" id="modalBody"></article>
+  <nav class="ob__nav">
+    <button id="modalPrev" aria-label="이전 프로젝트">←</button>
+    <p id="modalCount"></p>
+    <button id="modalNext" aria-label="다음 프로젝트">→</button>
+  </nav>
+</dialog>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

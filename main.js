@@ -1,0 +1,174 @@
+(() => {
+  const D = window.PORTFOLIO;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const br = (s) => esc(s).replace(/\n/g, "<br>");
+  const paras = (arr) => arr.map((p) => `<p>${br(p)}</p>`).join("");
+  const num = (n) => String(n).padStart(2, "0");
+
+  document.title = D.meta.title;
+  document.querySelectorAll("[data-slogan]").forEach((el) => (el.textContent = D.meta.slogan));
+
+  // Hero
+  $("headline").innerHTML = D.hero.headline
+    .map((l) => esc(l).replace(/\{(.+?)\}/g, "<em>$1</em>"))
+    .join("<br>");
+  $("intro").innerHTML = paras(D.hero.intro);
+  $("stats").innerHTML = D.hero.stats
+    .map(
+      (s) => `<div class="stat"><strong>${esc(s.value)}</strong><b>${esc(s.label)}</b>
+      <span>${esc(s.desc)}</span>${s.period ? `<span>${esc(s.period)}</span>` : ""}</div>`
+    )
+    .join("");
+  $("keywords").innerHTML = D.hero.keywords.map((k) => `<li>${esc(k)}</li>`).join("");
+
+  // Badge (front: photo / back: resume)
+  const P = D.profile;
+  const photo = P.photo
+    ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">`
+    : `<div class="badge__initial">${esc(P.name.replace(/[\[\]]/g, "").slice(0, 1))}</div>`;
+  $("badgeFront").innerHTML = `
+    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
+    <div class="badge__photo">${photo}</div>
+    <div class="badge__info"><h3>${esc(P.name)}</h3>
+      <dl>${P.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
+    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
+  const rows = (list) =>
+    list
+      .map(
+        (r) => `<li><time>${esc(r.period)}</time><div><b>${esc(r.org)}</b><span>${esc(r.pos)}</span>
+        ${[r.len, r.tag].filter(Boolean).map((t) => `<i>${esc(t)}</i>`).join("")}</div></li>`
+      )
+      .join("");
+  $("badgeBack").innerHTML = `
+    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
+    <div class="resume">
+      <h3>${esc(P.name)}</h3><p class="resume__sub">${esc(P.sub)}</p>
+      <h4>경력 <small>${esc(P.totalCareer)}</small></h4><ul>${rows(P.careers)}</ul>
+      <h4>학력</h4><ul>${rows(P.educations)}</ul>
+      <h4>${esc(P.certsLabel || "자격증")}</h4><ul>${P.certs
+        .map((c) => `<li><time>${esc(c.date)}</time><div><b>${esc(c.name)}</b><span>${esc(c.issuer)}</span></div></li>`)
+        .join("")}</ul>
+    </div>
+    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
+  $("badge").addEventListener("click", () => $("badge").classList.toggle("is-flipped"));
+  if (matchMedia("(hover:hover)").matches) {
+    $("badge").addEventListener("mouseenter", () => $("badge").classList.add("is-flipped"));
+    $("badge").addEventListener("mouseleave", () => $("badge").classList.remove("is-flipped"));
+  }
+
+  // About
+  $("aboutTitle").textContent = D.about.title;
+  $("aboutLead").textContent = D.about.lead;
+  $("timeline").innerHTML = D.about.steps
+    .map(
+      (s) => `<li><div class="tl__when">${br(s.when)}</div><div class="tl__dot"></div>
+      <div class="tl__body"><p class="tl__role">${esc(s.role)}${s.len ? ` <small>${esc(s.len)}</small>` : ""}</p>
+      <h3>${esc(s.title)}</h3><p>${br(s.body)}</p></div></li>`
+    )
+    .join("");
+  $("aboutClosing").innerHTML = paras(D.about.closing);
+
+  // Work
+  $("workTitle").textContent = D.work.title;
+  $("workLead").textContent = D.work.lead;
+  $("books").innerHTML = D.work.items
+    .map(
+      (w, i) => `<article class="book"><button class="book__cover" data-i="${i}">
+        <span class="book__cat">${num(i + 1)} — ${esc(w.category)}</span>
+        <span class="book__title">${br(w.title)}</span>
+        <span class="book__sub">${esc(w.sub)}</span><span class="book__arrow">↗</span>
+      </button><p>${esc(w.summary)}</p></article>`
+    )
+    .join("");
+  const modal = $("modal");
+  let cur = 0;
+  const openWork = (i) => {
+    const n = D.work.items.length;
+    cur = (i + n) % n;
+    const w = D.work.items[cur];
+    $("modalBody").innerHTML = `
+      <div class="ob__page ob__page--l">
+        <p class="eyebrow">${num(cur + 1)} — ${esc(w.category)}</p>
+        <h2>${br(w.title)}</h2>
+        <p class="ob__lead">${esc(w.summary)}</p>
+        <p class="ob__role"><b>${esc(w.detail.role)}</b><span>${esc(w.detail.period)}</span></p>
+        <ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      </div>
+      <div class="ob__page ob__page--r">${w.detail.sections
+        .map(
+          (s) => `<section><h3>${esc(s.h)}</h3><ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+          ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
+        )
+        .join("")}</div>`;
+    $("modalCount").textContent = `${num(cur + 1)} / ${num(n)}`;
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+  };
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-i]");
+    if (t) openWork(+t.dataset.i);
+    if (e.target === modal) modal.close();
+  });
+  $("modalClose").addEventListener("click", () => modal.close());
+  $("modalPrev").addEventListener("click", () => openWork(cur - 1));
+  $("modalNext").addEventListener("click", () => openWork(cur + 1));
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") openWork(cur - 1);
+    if (e.key === "ArrowRight") openWork(cur + 1);
+  });
+
+  // Fit
+  $("fitTitle").textContent = D.fit.title;
+  $("fitLead").textContent = D.fit.lead;
+  $("fitList").innerHTML = D.fit.items
+    .map(
+      (f, i) => `<li><span class="fit__no">${num(i + 1)}</span><div><h3>${esc(f.title)}</h3><p>${br(f.body)}</p>
+      <div class="fit__tags">${f.projects
+        .map((n) => `<button data-i="${n - 1}">PROJECT ${num(n)}</button>`)
+        .join("")}</div></div></li>`
+    )
+    .join("");
+
+  // Values
+  $("quote").textContent = D.values.quote;
+  $("valuesBody").textContent = D.values.body;
+  $("valuesList").innerHTML = D.values.items
+    .map((v, i) => `<div class="value"><span>${num(i + 1)}</span><h3>${br(v.title)}</h3><p>${br(v.body)}</p></div>`)
+    .join("");
+
+  // Contact
+  const C = D.contact;
+  $("contactMsg").innerHTML = paras(C.message);
+  $("contactName").textContent = P.name;
+  $("contactLinks").innerHTML = [
+    C.phone && `<a href="tel:${esc(C.phone)}">${esc(C.phone)}</a>`,
+    C.email && `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`,
+    ...C.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
+  ].filter(Boolean).join("");
+  $("copy").textContent = `© ${new Date().getFullYear()} ${P.name} · PORTFOLIO`;
+
+  // Nav state + reveal on scroll
+  const nav = $("nav");
+  const onScroll = () => nav.classList.toggle("is-solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  const links = [...document.querySelectorAll("#navLinks a")];
+  const burger = $("burger");
+  burger.addEventListener("click", () => burger.setAttribute("aria-expanded", $("navLinks").classList.toggle("is-open")));
+  links.forEach((a) => a.addEventListener("click", () => ($("navLinks").classList.remove("is-open"), burger.setAttribute("aria-expanded", false))));
+  const spy = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && links.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id))),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  ["about", "work", "fit", "values", "contact"].forEach((id) => spy.observe($(id)));
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll(".timeline li, .book, .fit li, .value, .stat").forEach((el) => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();
