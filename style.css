@@ -97,17 +97,22 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; }
 .books { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
 .book { min-width: 0; }
 .book p { margin-top: 20px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
-.book__cover { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; container-type: inline-size; background: var(--navy); color: #fff; border-radius: 3px 7px 7px 3px; box-shadow: 0 22px 36px -22px rgba(20, 24, 40, .45), 0 2px 6px rgba(20, 24, 40, .08); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
-.book__cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7.5cqw; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(255, 255, 255, .16) 18%, rgba(0, 0, 0, .14) 56%, rgba(0, 0, 0, 0)); }
-.book__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 40%); pointer-events: none; }
-.book:nth-child(even) .book__cover { background: var(--accent); }
-.book:nth-child(3n) .book__cover { background: var(--navy-2); }
+.book__cover { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; container-type: inline-size; background: var(--c-bg, #e9ecf2); color: var(--c-ink, var(--navy)); border-radius: 3px 7px 7px 3px; box-shadow: 0 22px 36px -22px rgba(20, 24, 40, .45), 0 2px 6px rgba(20, 24, 40, .08); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+.book__cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7.5cqw; border-radius: 3px 0 0 3px; background: linear-gradient(90deg, rgba(0, 0, 0, .14), rgba(255, 255, 255, .22) 18%, rgba(0, 0, 0, .07) 56%, rgba(0, 0, 0, 0)); }
+.book__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(120deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 40%); pointer-events: none; }
+/* 표지 색: 빨·주·노·초·파·남보 순서의 파스텔. 뒤로 갈수록 밝아집니다. (--c-bg 바탕, --c-ink 글자) */
+.book:nth-child(6n+1) .book__cover { --c-bg: #f1a7a6; --c-ink: #472021; }
+.book:nth-child(6n+2) .book__cover { --c-bg: #f5bb94; --c-ink: #44250c; }
+.book:nth-child(6n+3) .book__cover { --c-bg: #eada8c; --c-ink: #362e02; }
+.book:nth-child(6n+4) .book__cover { --c-bg: #beecc6; --c-ink: #14361d; }
+.book:nth-child(6n+5) .book__cover { --c-bg: #cae8ff; --c-ink: #0a3149; }
+.book:nth-child(6n) .book__cover { --c-bg: #eae5fe; --c-ink: #302749; }
 .book__cover:hover, .book__cover:focus-visible { transform: translateY(-6px) scale(1.05); z-index: 2; box-shadow: 0 34px 50px -24px rgba(20, 24, 40, .55), 0 3px 8px rgba(20, 24, 40, .1); }
 .book__cover:focus-visible { outline-offset: 6px; }
-.book__frame { position: absolute; inset: 6cqw 6cqw 6cqw 11cqw; border: 1px solid rgba(255, 255, 255, .28); padding: 8cqw 7cqw 6cqw; display: flex; flex-direction: column; text-align: left; }
+.book__frame { position: absolute; inset: 6cqw 6cqw 6cqw 11cqw; border: 1px solid color-mix(in srgb, var(--c-ink, #0f1b3d) 26%, transparent); padding: 8cqw 7cqw 6cqw; display: flex; flex-direction: column; text-align: left; }
 .book__cat { font-size: 5.6cqw; font-weight: 600; letter-spacing: .08em; opacity: .8; }
 .book__title { margin: auto 0; font-family: var(--serif); font-weight: 600; font-size: 9.6cqw; line-height: 1.38; letter-spacing: -.02em; }
-.book__meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; padding-top: 4.5cqw; border-top: 1px solid rgba(255, 255, 255, .26); font-size: 5.6cqw; font-weight: 500; line-height: 1.5; opacity: .88; }
+.book__meta { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; padding-top: 4.5cqw; border-top: 1px solid color-mix(in srgb, var(--c-ink, #0f1b3d) 22%, transparent); font-size: 5.6cqw; font-weight: 500; line-height: 1.5; opacity: .88; }
 .book__meta .ln { display: inline-block; }
 .book__arrow { font-style: normal; font-size: 7cqw; }
 @media (max-width: 860px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
