@@ -98,14 +98,21 @@
       <span class="ob__video-text"><small>${esc(v.label || "영상")}</small><strong>${esc(v.title)}</strong><em>${esc(v.note || "YouTube")} ↗</em></span>
     </a>`;
   };
-  // 사업 블록: 사업명 · 주관기관 · 역할
+  // 증빙 문서 카드: 문서 윗부분 미리보기 + 제목. 누르면 문서 전체가 크게 보입니다.
+  const docCard = (d) => `<button class="ob__video ob__doc" type="button" data-zoom="${esc(d.src)}" data-cap="${esc(d.title)}">
+      <span class="ob__video-thumb ob__doc-thumb"><img src="${esc(d.thumb || d.src)}" alt="" loading="lazy"></span>
+      <span class="ob__video-text"><small>${esc(d.label || "증빙 문서")}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || "눌러서 크게 보기")}</em></span>
+    </button>`;
+  // 사업 블록: 이름 · 기관 · 역할(또는 결과) · 추가 항목(facts) · 영상/증빙 문서(선택)
   const projectBlock = (p) => `<div class="ob__proj">
       <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
       <dl>
-        ${p.org ? `<div><dt>주관기관</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
-        ${p.role ? `<div><dt>역할</dt><dd><b>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
+        ${p.org ? `<div><dt>${esc(p.orgLabel || "주관기관")}</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
+        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
+        ${(p.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
       </dl>
       ${p.video ? videoCard(p.video) : ""}
+      ${p.doc ? docCard(p.doc) : ""}
     </div>`;
   const modal = $("modal");
   let cur = 0;
@@ -117,7 +124,7 @@
       <div class="ob__page ob__page--l">
         <p class="eyebrow">${num(cur + 1)} — ${esc(w.category)}</p>
         <h2>${br(w.title)}</h2>
-        <p class="ob__lead">${esc(w.summary)}</p>
+        <p class="ob__lead">${esc(w.detail.lead || w.summary)}</p>
         <p class="ob__role"><b>${esc(w.detail.role)}</b><span>${esc(w.detail.period)}</span></p>
         <ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       </div>
@@ -146,6 +153,19 @@
     if (e.key === "ArrowLeft") openWork(cur - 1);
     if (e.key === "ArrowRight") openWork(cur + 1);
   });
+
+  // 증빙 문서 크게 보기: 카드를 누르면 열리고, 바깥쪽·닫기 버튼·Esc로 닫힙니다.
+  const lightbox = $("lightbox");
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom]");
+    if (z) {
+      $("lightboxImg").src = z.dataset.zoom;
+      $("lightboxImg").alt = z.dataset.cap || "";
+      $("lightboxCap").textContent = z.dataset.cap || "";
+      lightbox.showModal();
+    } else if (e.target === lightbox) lightbox.close();
+  });
+  $("lightboxClose").addEventListener("click", () => lightbox.close());
 
   // Fit
   $("fitTitle").textContent = D.fit.title;
