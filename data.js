@@ -216,6 +216,13 @@ window.PORTFOLIO = {
                 "영남권 대상 해킹방어대회: 한국남부발전, 사업 PL",
                 "그 외 비공개 사업 2건 수행",
               ],
+              // 영상 카드: url만 있으면 썸네일은 자동으로 가져옵니다.
+              video: {
+                label: "ACS 대회 영상",
+                title: "2025 ASEAN Cyber Shield Hacking Contest",
+                note: "ACS 공식 채널 · YouTube",
+                url: "https://www.youtube.com/watch?v=nSDQFRcRYNU",
+              },
             },
             {
               h: "대외 협력",

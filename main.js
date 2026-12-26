@@ -89,6 +89,15 @@
       </button><p>${esc(w.summary)}</p></article>`
     )
     .join("");
+  // 영상 카드: 썸네일 + 제목. 누르면 새 탭에서 영상이 열립니다.
+  const videoCard = (v) => {
+    const id = (String(v.url).match(/(?:[?&]v=|youtu\.be\/|\/embed\/)([\w-]{11})/) || [])[1];
+    const thumb = v.thumb || (id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "");
+    return `<a class="ob__video" href="${esc(v.url)}" target="_blank" rel="noopener">
+      <span class="ob__video-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : ""}<i aria-hidden="true"></i></span>
+      <span class="ob__video-text"><small>${esc(v.label || "영상")}</small><strong>${esc(v.title)}</strong><em>${esc(v.note || "YouTube")} ↗</em></span>
+    </a>`;
+  };
   const modal = $("modal");
   let cur = 0;
   const openWork = (i) => {
@@ -106,6 +115,7 @@
       <div class="ob__page ob__page--r">${w.detail.sections
         .map(
           (s) => `<section><h3>${esc(s.h)}</h3><ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${s.video ? videoCard(s.video) : ""}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
           ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
         )
