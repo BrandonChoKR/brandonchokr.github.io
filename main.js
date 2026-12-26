@@ -131,8 +131,11 @@
       <div class="ob__page ob__page--r">${w.detail.sections
         .map(
           (s) => `<section><h3>${esc(s.h)}</h3>${(s.projects || []).map(projectBlock).join("")}
+          ${s.note ? `<p class="ob__note">${esc(s.note)}</p>` : ""}
+          ${(s.kpis || []).length ? `<div class="ob__kpis">${s.kpis.map((k) => `<div class="ob__kpi"><small>${esc(k.label)}</small><strong>${esc(k.value)}</strong>${k.target ? `<em>${esc(k.target)}</em>` : ""}</div>`).join("")}</div>` : ""}
           ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           ${s.video ? videoCard(s.video) : ""}
+          ${s.doc ? docCard(s.doc) : ""}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
           ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
         )

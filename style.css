@@ -188,6 +188,13 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; }
 .ob__video-text small { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; color: var(--accent); }
 .ob__video-text strong { font-size: 15px; line-height: 1.45; color: var(--ink); word-break: normal; overflow-wrap: anywhere; }
 .ob__video-text em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+/* 성과지표 타일: 지표명 · 실적 · 목표 */
+.ob__note { margin-bottom: 12px; font-size: 14.5px; color: var(--ink-2); }
+.ob__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ob__kpi { display: grid; gap: 2px; align-content: start; padding: 12px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.ob__kpi small { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ob__kpi strong { font-family: var(--serif); font-size: 22px; line-height: 1.3; color: var(--navy); }
+.ob__kpi em { font-style: normal; font-size: 11.5px; font-weight: 600; color: #a23a4c; }
 /* 증빙 문서 카드: 영상 카드와 같은 틀. 미리보기에는 문서 윗부분이 보입니다. */
 .ob__doc { width: 100%; cursor: zoom-in; }
 .ob__doc-thumb { background: #fff; border: 1px solid var(--line); }
@@ -230,6 +237,7 @@ h2 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.4; }
   .sec { padding: 72px 0; }
   .stats, .values { grid-template-columns: 1fr; }
   .ob__video { grid-template-columns: 116px minmax(0, 1fr); gap: 12px; }
+  .ob__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bubbles li { width: 86px; height: 86px; font-size: 12px; }
   .timeline::before { left: 6px; }
   .timeline li { grid-template-columns: 30px 1fr; }
