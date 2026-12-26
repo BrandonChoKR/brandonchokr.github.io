@@ -5,6 +5,12 @@
   const br = (s) => esc(s).replace(/\n/g, "<br>");
   const paras = (arr) => arr.map((p) => `<p>${br(p)}</p>`).join("");
   const num = (n) => String(n).padStart(2, "0");
+  // "A · B" → 구절 단위로만 줄이 바뀌도록 묶습니다.
+  const phrases = (s) =>
+    String(s ?? "")
+      .split(" · ")
+      .map((t, k, a) => `<span class="ln">${esc(t)}${k < a.length - 1 ? " ·" : ""}</span>`)
+      .join(" ");
 
   document.title = D.meta.title;
   document.querySelectorAll("[data-slogan]").forEach((el) => (el.textContent = D.meta.slogan));
@@ -74,10 +80,12 @@
   $("workLead").textContent = D.work.lead;
   $("books").innerHTML = D.work.items
     .map(
-      (w, i) => `<article class="book"><button class="book__cover" data-i="${i}">
-        <span class="book__cat">${num(i + 1)} — ${esc(w.category)}</span>
-        <span class="book__title">${br(w.title)}</span>
-        <span class="book__sub">${esc(w.sub)}</span><span class="book__arrow">↗</span>
+      (w, i) => `<article class="book"><button class="book__cover" type="button" data-i="${i}" aria-label="${num(i + 1)} ${esc(w.title.replace(/\n/g, " "))} 펼쳐 보기">
+        <span class="book__frame">
+          <span class="book__cat">${num(i + 1)} — ${esc(w.category)}</span>
+          <span class="book__title">${br(w.coverTitle || w.title)}</span>
+          <span class="book__meta"><span>${phrases(w.sub)}</span><i class="book__arrow">↗</i></span>
+        </span>
       </button><p>${esc(w.summary)}</p></article>`
     )
     .join("");
