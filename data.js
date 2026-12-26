@@ -68,7 +68,7 @@ window.PORTFOLIO = {
         role: "보안사업팀장",
         len: "1년 2개월",
         title: "사업을 끝까지 책임지는 법을 배운 시간",
-        body: "보안사업팀장이자 사업 PL로 제3회 ASEAN Cyber Shield 해킹방어대회와 영남권 해킹방어대회 등 보안사업을 운영했습니다. 발주기관과 약속한 일정과 품질을 지키며 사업 관리의 기본기를 다졌습니다.",
+        body: "보안사업팀장으로 제3회 ASEAN Cyber Shield 해킹방어대회와 영남권 해킹방어대회 등 보안사업을 총괄했습니다. 주관기관과 약속한 일정과 품질을 지키며 사업 관리의 기본기를 다졌습니다.",
       },
       {
         when: "2026.01",
@@ -202,27 +202,38 @@ window.PORTFOLIO = {
         category: "보안사업",
         title: "국제 해킹방어대회\n운영",
         coverTitle: "국제\n해킹방어대회\n운영",
-        sub: "사업 PL · KISA · 한국남부발전",
-        summary: "보안사업팀장이자 사업 PL로 제3회 ASEAN Cyber Shield(ACS) 해킹방어대회와 영남권 해킹방어대회를 운영했습니다.",
+        sub: "사업 총괄 · KISA · 한국남부발전",
+        summary: "보안사업팀장으로 제3회 ASEAN Cyber Shield(ACS) 국제 해킹방어대회와 영남권 해킹방어대회를 준비부터 운영까지 총괄했습니다.",
         detail: {
           period: "2025.01 – 2025.12",
-          role: "사업 PL · 보안사업팀장",
-          tasks: ["사업 총괄 및 일정 관리", "발주기관 협의 및 대응", "대회 준비부터 운영까지 전 과정 관리"],
+          role: "사업 총괄 · 보안사업팀장",
+          tasks: ["사업 총괄 및 일정 관리", "주관기관 협의 및 대응", "대회 준비부터 운영까지 전 과정 관리"],
           sections: [
             {
               h: "수행 사업",
-              items: [
-                "제3회 ASEAN Cyber Shield(ACS) 해킹방어대회: 한국인터넷진흥원(KISA), 사업 PL",
-                "영남권 대상 해킹방어대회: 한국남부발전, 사업 PL",
-                "그 외 비공개 사업 2건 수행",
+              // 사업별 블록: 사업명 · 주관기관 · 역할 (video는 선택)
+              projects: [
+                {
+                  name: "제3회 ASEAN Cyber Shield (ACS)",
+                  kind: "국제 해킹방어대회",
+                  org: "한국인터넷진흥원(KISA)",
+                  role: "사업 총괄",
+                  scope: "대회 준비부터 운영까지 전 과정 책임",
+                  video: {
+                    label: "ACS 대회 영상",
+                    title: "2025 ASEAN Cyber Shield Hacking Contest",
+                    note: "ACS 공식 채널 · YouTube",
+                    url: "https://www.youtube.com/watch?v=nSDQFRcRYNU",
+                  },
+                },
+                {
+                  name: "영남권 대상 해킹방어대회",
+                  org: "한국남부발전",
+                  role: "사업 총괄",
+                  scope: "대회 준비부터 운영까지 전 과정 책임",
+                },
               ],
-              // 영상 카드: url만 있으면 썸네일은 자동으로 가져옵니다.
-              video: {
-                label: "ACS 대회 영상",
-                title: "2025 ASEAN Cyber Shield Hacking Contest",
-                note: "ACS 공식 채널 · YouTube",
-                url: "https://www.youtube.com/watch?v=nSDQFRcRYNU",
-              },
+              items: ["그 외 비공개 사업 2건 수행"],
             },
             {
               h: "대외 협력",
@@ -315,7 +326,7 @@ window.PORTFOLIO = {
       },
       {
         title: "사업 현장을 이끄는 리더십과 대외 소통",
-        body: "보안사업팀장이자 사업 PL로 국제 해킹방어대회를 운영했고, 취약점 제보와 논문 발표, 전시 참가로 연구 성과를 외부에 알렸습니다.",
+        body: "보안사업팀장으로 국제 해킹방어대회 사업을 총괄했고, 취약점 제보와 논문 발표, 전시 참가로 연구 성과를 외부에 알렸습니다.",
         projects: [5, 6],
       },
     ],

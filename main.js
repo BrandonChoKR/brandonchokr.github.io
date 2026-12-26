@@ -98,6 +98,15 @@
       <span class="ob__video-text"><small>${esc(v.label || "영상")}</small><strong>${esc(v.title)}</strong><em>${esc(v.note || "YouTube")} ↗</em></span>
     </a>`;
   };
+  // 사업 블록: 사업명 · 주관기관 · 역할
+  const projectBlock = (p) => `<div class="ob__proj">
+      <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
+      <dl>
+        ${p.org ? `<div><dt>주관기관</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
+        ${p.role ? `<div><dt>역할</dt><dd><b>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
+      </dl>
+      ${p.video ? videoCard(p.video) : ""}
+    </div>`;
   const modal = $("modal");
   let cur = 0;
   const openWork = (i) => {
@@ -114,7 +123,8 @@
       </div>
       <div class="ob__page ob__page--r">${w.detail.sections
         .map(
-          (s) => `<section><h3>${esc(s.h)}</h3><ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          (s) => `<section><h3>${esc(s.h)}</h3>${(s.projects || []).map(projectBlock).join("")}
+          ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           ${s.video ? videoCard(s.video) : ""}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
           ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
