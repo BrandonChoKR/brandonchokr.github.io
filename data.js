@@ -50,8 +50,8 @@ window.PORTFOLIO = {
     educations: [{ period: "2024 졸업", org: "Macquarie University", pos: "Cybersecurity 전공 · 졸업", len: "", tag: "" }],
     certsLabel: "자격 · 성과",
     certs: [
+      { date: "2026.11", name: "특허 출원 3건", issuer: "10-2026-0129745 · 10-2026-0135250 · 10-2026-0227410" },
       { date: "2026.09", name: "CVE-2026-100558", issuer: "OpenClaw 취약점 제보" },
-      { date: "2026.07", name: "특허 출원 2건", issuer: "10-2026-0129745 · 10-2026-0135250" },
       { date: "2026", name: "CISC-W 2026 논문 · 주저자", issuer: "Juliet 기반 LLM 취약점 경고 판정 평가에서 표면 단서의 영향 분석" },
       { date: "2026", name: "CISC-W 2026 논문 · 공동저자 3편", issuer: "N²SF 통제항목 보완 방안 제안 외 2편" },
       { date: "2024", name: "시큐리티 아카데미 4기 수료", issuer: "KISIA" },
@@ -166,19 +166,31 @@ window.PORTFOLIO = {
             {
               h: "정성 성과",
               items: [
-                "서로 다른 사이버보안 통제체계의 통제항목이 의미상 같은지 검증하는 방법을 특허로 출원해 과제 핵심 기술의 권리 확보",
+                "과제 핵심 기술 2건을 특허로 출원해 권리 확보: 통제항목 간 의미론적 등가성 검증(2026.07), 보안 점검 콘텐츠의 정합성 및 점검 결과의 유효성 검증(2026.11)",
                 "연구 결과를 시제품 2건으로 구현하고, Rocky Linux·RHEL 등 운영체제 대상 벤치마크 2건 제작",
                 "소프트웨어 등록 2건과 기술문서 2건으로 결과물을 정리해 연구 성과를 지식재산으로 축적",
                 "성과 홍보 4건으로 연구 결과를 대외에 공유",
                 "실무책임자로 산출물 제작과 과업 일정을 총괄해 3차년도 목표를 일정 지연 없이 완수",
               ],
               // 출원번호통지서 첫 장. 접수번호·출원인·대리인·다른 발명자는 가린 사본입니다.
-              doc: {
-                title: "특허 출원번호통지서",
-                note: "이종 사이버보안 통제항목 간의 의미론적 등가성 검증 방법 및 시스템 · 10-\u20602026-\u20600135250",
-                src: "assets/patent-application-notice.jpg",
-                thumb: "assets/patent-application-notice-thumb.jpg",
-              },
+              docs: [
+                {
+                  label: "증빙 · 2026.07.22 출원",
+                  title: "특허 출원번호통지서",
+                  note: "이종 사이버보안 통제항목 간의 의미론적 등가성 검증 방법 및 시스템 · 10-\u20602026-\u20600135250",
+                  cap: "특허 출원번호통지서 · 10-2026-0135250",
+                  src: "assets/patent-application-notice.jpg",
+                  thumb: "assets/patent-application-notice-thumb.jpg",
+                },
+                {
+                  label: "증빙 · 2026.11.13 출원",
+                  title: "특허 출원번호통지서",
+                  note: "보안 점검 콘텐츠의 정합성 및 점검 결과의 유효성 검증 장치 및 방법 · 10-\u20602026-\u20600227410",
+                  cap: "특허 출원번호통지서 · 10-2026-0227410",
+                  src: "assets/patent-application-notice-2.jpg",
+                  thumb: "assets/patent-application-notice-2-thumb.jpg",
+                },
+              ],
               links: [{ label: "특허 출원 소식", url: LINK.patent }],
             },
           ],
@@ -438,7 +450,7 @@ window.PORTFOLIO = {
       },
       {
         title: "연구를 권리와 결과물로 남기는 성과화",
-        body: "연구 결과를 특허 출원 2건, 소프트웨어 등록 6건, 시제품 2건, 기술문서 3건으로 남겨 과제 성과가 자산으로 이어지도록 했습니다.",
+        body: "연구 결과를 특허 출원 3건, 소프트웨어 등록 6건, 시제품 2건, 기술문서 3건으로 남겨 과제 성과가 자산으로 이어지도록 했습니다.",
         projects: [1, 2],
       },
       {

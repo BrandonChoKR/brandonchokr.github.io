@@ -99,7 +99,7 @@
     </a>`;
   };
   // 증빙 문서 카드: 문서 윗부분 미리보기 + 제목. 누르면 문서 전체가 크게 보입니다.
-  const docCard = (d) => `<button class="ob__video ob__doc" type="button" data-zoom="${esc(d.src)}" data-cap="${esc(d.title)}">
+  const docCard = (d) => `<button class="ob__video ob__doc" type="button" data-zoom="${esc(d.src)}" data-cap="${esc(d.cap || d.title)}">
       <span class="ob__video-thumb ob__doc-thumb"><img src="${esc(d.thumb || d.src)}" alt="" loading="lazy"></span>
       <span class="ob__video-text"><small>${esc(d.label || "증빙 문서")}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || "눌러서 크게 보기")}</em></span>
     </button>`;
@@ -135,7 +135,7 @@
           ${(s.kpis || []).length ? `<div class="ob__kpis">${s.kpis.map((k) => `<div class="ob__kpi"><small>${esc(k.label)}</small><strong>${esc(k.value)}</strong>${k.target ? `<em>${esc(k.target)}</em>` : ""}</div>`).join("")}</div>` : ""}
           ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           ${s.video ? videoCard(s.video) : ""}
-          ${s.doc ? docCard(s.doc) : ""}
+          ${[].concat(s.doc || [], s.docs || []).map(docCard).join("")}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
           ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
         )
