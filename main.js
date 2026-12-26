@@ -108,7 +108,7 @@
       <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
       <dl>
         ${p.org ? `<div><dt>${esc(p.orgLabel || "주관기관")}</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
-        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
+        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b${p.roleTone ? ` class="is-${esc(p.roleTone)}"` : ""}>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
         ${(p.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
       </dl>
       ${p.video ? videoCard(p.video) : ""}

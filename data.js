@@ -167,16 +167,74 @@ window.PORTFOLIO = {
         sub: "6건 기획 · 2건 선정",
         summary: "신규 연구과제 6건을 기획해 2건이 선정되었고, KAIST 위탁연구를 수주해 수행하고 있습니다.",
         detail: {
+          lead: "AI 기반 보안, 국방, 양자 등 여러 분야에서 신규 연구과제 6건을 기획했습니다. 과제 발굴부터 제안서 작성과 제출까지 맡아 2건이 선정되었고, 그 가운데 KAIST 위탁연구를 수주해 수행하고 있습니다.",
           period: "2026.01 – 2026.12",
           role: "과제 기획 · 제안",
           tasks: ["신규 과제 발굴 및 기획", "제안서 작성 및 제출", "수주 과제 착수 및 수행"],
           sections: [
-            { h: "수행 내용", items: ["AI 기반 보안, 국방, 양자 등 여러 분야에서 신규 과제 6건 기획", "기획한 과제 가운데 2건 선정"] },
             {
-              h: "수주 과제",
-              items: [
-                "KAIST 위탁연구: 사이버 공격 전용 합성 데이터 생성 도구 개발 및 고도화 용역",
-                "2026.08부터 연구원으로 참여해 수행 중",
+              h: "선정 과제 · 2건",
+              // 과제별 블록: 과제명 · 기관 · 결과. roleTone: "muted"는 회색 표시(실주·종료)
+              projects: [
+                {
+                  name: "사이버 공격 전용 합성 데이터 생성 도구 개발 및 고도화",
+                  kind: "위탁연구 용역",
+                  orgLabel: "기관",
+                  org: "한국과학기술원(KAIST)",
+                  roleLabel: "결과",
+                  role: "수주 · 수행 중",
+                  scope: "2026.08부터 연구원으로 참여",
+                },
+                {
+                  name: "첨단 GPU 활용 지원 사업",
+                  orgLabel: "기관",
+                  org: "정보통신산업진흥원(NIPA)",
+                  roleLabel: "결과",
+                  role: "선정",
+                  scope: "선정 이후 회사 사정으로 참여 철회",
+                },
+              ],
+            },
+            {
+              h: "제안 과제 · 4건",
+              projects: [
+                {
+                  name: "AI 기반 K-\u2060RMF 자동화, 사이버 위협 탐지 및 방책추천 에이전트",
+                  orgLabel: "기관",
+                  org: "정보통신기획평가원(IITP)",
+                  roleLabel: "결과",
+                  role: "실주",
+                  roleTone: "muted",
+                  scope: "과제 기획 및 제안서 제출",
+                },
+                {
+                  name: "네트워크 공격 대응을 위한 침입감내 기술",
+                  orgLabel: "기관",
+                  org: "국방과학연구소(ADD)",
+                  roleLabel: "결과",
+                  role: "실주",
+                  roleTone: "muted",
+                  scope: "과제 기획 및 제안서 제출",
+                },
+                {
+                  name: "양자 알고리즘을 활용한 보안 취약점 탐지 및 대응 최적화",
+                  kind: "양자이득",
+                  orgLabel: "기관",
+                  org: "과학기술정보통신부(MSIT)",
+                  roleLabel: "결과",
+                  role: "추진 종료",
+                  roleTone: "muted",
+                  scope: "컨소시엄 사정으로 종료",
+                  facts: [["구성", "고려대학교 · 노르마 · 스틸리언 컨소시엄"]],
+                },
+                {
+                  name: "AI인글라스",
+                  orgLabel: "기관",
+                  org: "한국전자통신연구원(ETRI)",
+                  roleLabel: "결과",
+                  role: "2028년 참여로 조정",
+                  scope: "선행 연구가 먼저 진행되어 보안 분야 참여 시점 조정",
+                },
               ],
             },
           ],
@@ -215,8 +273,8 @@ window.PORTFOLIO = {
                   doc: {
                     title: "전문연구사업자 신고증",
                     note: "식별 정보 가림 처리 · 눌러서 크게 보기",
-                    src: "assets/cert-research-business.jpg",
-                    thumb: "assets/cert-research-business-thumb.jpg",
+                    src: "assets/cert-research-business.jpg?v=2",
+                    thumb: "assets/cert-research-business-thumb.jpg?v=2",
                   },
                 },
                 {
@@ -231,8 +289,8 @@ window.PORTFOLIO = {
                   doc: {
                     title: "기업부설연구소 인정서",
                     note: "식별 정보 가림 처리 · 눌러서 크게 보기",
-                    src: "assets/cert-rnd-lab.jpg",
-                    thumb: "assets/cert-rnd-lab-thumb.jpg",
+                    src: "assets/cert-rnd-lab.jpg?v=2",
+                    thumb: "assets/cert-rnd-lab-thumb.jpg?v=2",
                   },
                 },
               ],
