@@ -174,7 +174,7 @@ window.PORTFOLIO = {
           sections: [
             {
               h: "선정 과제 · 2건",
-              // 과제별 블록: 과제명 · 기관 · 결과. roleTone: "muted"는 회색 표시(실주·종료)
+              // 과제별 블록: 과제명 · 기관 · 결과(결과는 선택)
               projects: [
                 {
                   name: "사이버 공격 전용 합성 데이터 생성 도구 개발 및 고도화",
@@ -196,37 +196,8 @@ window.PORTFOLIO = {
               ],
             },
             {
-              h: "제안 과제 · 4건",
+              h: "후속 참여 예정 · 1건",
               projects: [
-                {
-                  name: "AI 기반 K-\u2060RMF 자동화, 사이버 위협 탐지 및 방책추천 에이전트",
-                  orgLabel: "기관",
-                  org: "정보통신기획평가원(IITP)",
-                  roleLabel: "결과",
-                  role: "실주",
-                  roleTone: "muted",
-                  scope: "과제 기획 및 제안서 제출",
-                },
-                {
-                  name: "네트워크 공격 대응을 위한 침입감내 기술",
-                  orgLabel: "기관",
-                  org: "국방과학연구소(ADD)",
-                  roleLabel: "결과",
-                  role: "실주",
-                  roleTone: "muted",
-                  scope: "과제 기획 및 제안서 제출",
-                },
-                {
-                  name: "양자 알고리즘을 활용한 보안 취약점 탐지 및 대응 최적화",
-                  kind: "양자이득",
-                  orgLabel: "기관",
-                  org: "과학기술정보통신부(MSIT)",
-                  roleLabel: "결과",
-                  role: "추진 종료",
-                  roleTone: "muted",
-                  scope: "컨소시엄 사정으로 종료",
-                  facts: [["구성", "고려대학교 · 노르마 · 스틸리언 컨소시엄"]],
-                },
                 {
                   name: "AI인글라스",
                   orgLabel: "기관",
@@ -234,6 +205,29 @@ window.PORTFOLIO = {
                   roleLabel: "결과",
                   role: "2028년 참여로 조정",
                   scope: "선행 연구가 먼저 진행되어 보안 분야 참여 시점 조정",
+                },
+              ],
+            },
+            {
+              // 결과 줄 없이 과제명과 기관만 적습니다.
+              h: "기획·제안 과제 · 3건",
+              projects: [
+                {
+                  name: "AI 기반 K-\u2060RMF 자동화, 사이버 위협 탐지 및 방책추천 에이전트",
+                  orgLabel: "기관",
+                  org: "정보통신기획평가원(IITP)",
+                },
+                {
+                  name: "네트워크 공격 대응을 위한 침입감내 기술",
+                  orgLabel: "기관",
+                  org: "국방과학연구소(ADD)",
+                },
+                {
+                  name: "양자 알고리즘을 활용한 보안 취약점 탐지 및 대응 최적화",
+                  kind: "양자이득",
+                  orgLabel: "기관",
+                  org: "과학기술정보통신부(MSIT)",
+                  facts: [["구성", "고려대학교 · 노르마 · 스틸리언 컨소시엄"]],
                 },
               ],
             },
