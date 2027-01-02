@@ -57,7 +57,7 @@ window.PORTFOLIO = {
     video: "영상",
     doc: "증빙 문서",
     zoom: "눌러서 크게 보기",
-    more: "상세 보기",
+    more: "자세히 보기",
   },
 
   hero: {
@@ -68,7 +68,7 @@ window.PORTFOLIO = {
       "직접 찾은 취약점으로 **CVE를 발급**받았고, 연구 성과를 **특허 출원 3건, 소프트웨어 등록 6건, 시제품 2건**으로 남겼습니다.",
     ],
     stats: [
-      { value: "2년 2개월", label: "스틸리언 보안 사업 · 연구", desc: "보안사업팀장, 연구과제팀 책임연구원을 거쳐 총괄팀장(본부장 대행)", period: "2024.11-현재" },
+      { value: "2년 2개월", label: "보안 사업 · 연구", desc: "보안사업팀장, 연구과제팀 책임연구원을 거쳐 총괄팀장(본부장 대행)", period: "2024.11-현재" },
       { value: "7건", label: "사업 · 연구과제 수행", desc: "국가 R&D 2건, 위탁연구 1건, 해킹방어대회 2건, 비공개 사업 2건", period: "" },
     ],
     keywords: ["취약점 분석", "보안 기준 점검", "점검 자동화", "국가 R&D", "사업 PL"],
@@ -605,19 +605,66 @@ window.PORTFOLIO = {
             title: "침입 탐지 환경 구축 (pfSense · Snort · Splunk)",
             body: "방화벽, 침입 탐지, 로그 분석 환경을 직접 구축해 연동했습니다. 공백 삽입, URL 인코딩, 주석 삽입으로 **탐지가 우회되는 것을 확인한 뒤 규칙을 개선**했습니다.",
             note: "6명 팀 · 환경 구축과 Snort 규칙 작성 담당",
-            shots: [
-              { ...SHOT.idsNet, label: "방화벽 구간 구성", cap: "pfSense 방화벽 콘솔 · WAN, LAN, 공격자, Splunk, 피해 서버 구간을 나눈 구성" },
-              { ...SHOT.idsLab, label: "실습 환경", cap: "실습 환경 · 방화벽(pfSense), 공격자(Kali), 피해 서버, Splunk" },
-              { ...SHOT.idsDetect, label: "탐지 결과", cap: "Snort가 XSS 시도를 탐지하고, 같은 기록이 Splunk로 전달된 화면" },
-            ],
+            detail: {
+              category: "교육 중 프로젝트",
+              title: "침입 탐지 환경 구축",
+              lead: [
+                "**pfSense 방화벽, Snort 침입 탐지, Splunk 로그 분석** 환경을 직접 구축해 연동하고, 공격 트래픽이 실제로 탐지되는지 검증한 팀 프로젝트입니다.",
+                "6명 팀에서 **환경 구축과 Snort 규칙 작성**을 맡았습니다.",
+              ],
+              role: "환경 구축 · Snort 규칙 작성",
+              period: "6명 팀",
+              sections: [
+                {
+                  h: "구축한 환경",
+                  items: [
+                    "**pfSense 방화벽**으로 WAN, LAN, 공격자, Splunk, 피해 서버 구간을 분리",
+                    "공격자(Kali Linux)와 피해 서버(Metasploitable, DVWA) 구성",
+                    "Snort 탐지 기록을 syslog로 **Splunk에 전달**해 분석",
+                  ],
+                  shots: [
+                    { ...SHOT.idsNet, label: "방화벽 구간 구성", cap: "pfSense 방화벽 콘솔 · WAN, LAN, 공격자, Splunk, 피해 서버 구간을 나눈 구성" },
+                    { ...SHOT.idsLab, label: "실습 환경", cap: "실습 환경 · 방화벽(pfSense), 공격자(Kali), 피해 서버, Splunk" },
+                  ],
+                },
+                {
+                  h: "탐지 검증과 규칙 개선",
+                  items: [
+                    "웹 공격 트래픽을 **Snort 규칙으로 탐지**하고 Splunk에서 확인",
+                    "공백 삽입, URL 인코딩, 주석 삽입으로 **탐지가 우회되는 것을 확인**",
+                    "정규식(PCRE)을 써서 **규칙을 개선**",
+                  ],
+                  shots: [{ ...SHOT.idsDetect, label: "탐지 결과", cap: "Snort가 XSS 시도를 탐지하고, 같은 기록이 Splunk로 전달된 화면" }],
+                },
+              ],
+            },
           },
           {
             label: "실습",
             body: "주요정보통신기반시설 가이드 기준 **서버 수동 진단과 결과보고서 작성**, 웹 모의해킹(XSS, CSRF, SQL Injection, 웹쉘 업로드), DNS 로그 분석",
-            shots: [
-              { ...SHOT.labServer, label: "서버 진단 결과보고서", cap: "서버 수동 진단 결과보고서 일부 (U-58, U-59 항목)" },
-              { ...SHOT.labDns, label: "DNS 로그 분석", cap: "DNS 로그 분석 실습 · 로그의 경로 정보를 그래프로 그린 결과" },
-            ],
+            detail: {
+              category: "KISIA 시큐리티 아카데미",
+              title: "교육 과정 실습",
+              lead: ["KISIA 시큐리티 아카데미 4기 교육 과정에서 수행한 실습입니다. **기준에 따른 서버 진단**, 웹 모의해킹, 로그 분석을 다뤘습니다."],
+              role: "서버 진단 · 웹 모의해킹 · 로그 분석",
+              period: "2024",
+              sections: [
+                {
+                  h: "서버 수동 진단",
+                  items: ["주요정보통신기반시설 가이드 기준으로 **서버를 수동 진단**하고, 항목별 현황과 판정을 **결과보고서로 작성**했습니다."],
+                  shots: [{ ...SHOT.labServer, label: "서버 진단 결과보고서", cap: "서버 수동 진단 결과보고서 일부 (U-58, U-59 항목)" }],
+                },
+                {
+                  h: "웹 모의해킹",
+                  items: ["XSS, CSRF, SQL Injection, Blind SQL Injection, 웹쉘 업로드를 실습 환경에서 수행했습니다."],
+                },
+                {
+                  h: "DNS 로그 분석",
+                  items: ["DNS 로그에서 경로 정보를 추려 **그래프로 시각화**했습니다."],
+                  shots: [{ ...SHOT.labDns, label: "DNS 로그 분석", cap: "DNS 로그 분석 실습 · 로그의 경로 정보를 그래프로 그린 결과" }],
+                },
+              ],
+            },
           },
         ],
       },

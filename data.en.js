@@ -36,7 +36,7 @@ window.PORTFOLIO_EN = {
       "A vulnerability I found myself was assigned **a CVE**, and I turned research into **3 patent applications, 6 software registrations and 2 prototypes**.",
     ],
     stats: [
-      { value: "2 yrs 2 mos", label: "Security business & research at STEALIEN", desc: "Security Business Team Lead, then Principal Researcher, now General Team Lead (Acting Division Head)", period: "2024.11 – present" },
+      { value: "2 yrs 2 mos", label: "Security business & research", desc: "Security Business Team Lead, then Principal Researcher, now General Team Lead (Acting Division Head)", period: "2024.11 – present" },
       { value: "7 projects", label: "Business and research projects", desc: "2 national R&D projects, 1 commissioned research, 2 CTF events, 2 undisclosed projects", period: "" },
     ],
     keywords: ["Vuln Analysis", "Compliance Checks", "Automation", "National R&D", "Project Leader"],
@@ -570,19 +570,66 @@ window.PORTFOLIO_EN = {
             title: "Intrusion detection lab (pfSense · Snort · Splunk)",
             body: "Built and integrated a firewall, intrusion detection and log analysis environment. **Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments, then **improved the rules**.",
             note: "Team of 6 · Lab setup and Snort rules",
-            shots: [
-              { ...SHOT.idsNet, label: "Firewall segments", cap: "pfSense firewall console · separate WAN, LAN, attacker, Splunk and victim segments" },
-              { ...SHOT.idsLab, label: "Lab environment", cap: "Lab environment · firewall (pfSense), attacker (Kali), victim server and Splunk" },
-              { ...SHOT.idsDetect, label: "Detection result", cap: "Snort flags an XSS attempt and the same alert reaches Splunk" },
-            ],
+            detail: {
+              category: "Course project",
+              title: "Intrusion Detection Lab",
+              lead: [
+                "A team project in which we built and integrated a **pfSense firewall, Snort intrusion detection and Splunk log analysis** environment, then verified that attack traffic was actually detected.",
+                "In a team of six I handled the **lab setup and the Snort rules**.",
+              ],
+              role: "Lab setup · Snort rules",
+              period: "Team of 6",
+              sections: [
+                {
+                  h: "Environment",
+                  items: [
+                    "**pfSense firewall** separating the WAN, LAN, attacker, Splunk and victim segments",
+                    "Attacker (Kali Linux) and victim server (Metasploitable, DVWA)",
+                    "Snort alerts forwarded over syslog to **Splunk** for analysis",
+                  ],
+                  shots: [
+                    { ...SHOT.idsNet, label: "Firewall segments", cap: "pfSense firewall console · separate WAN, LAN, attacker, Splunk and victim segments" },
+                    { ...SHOT.idsLab, label: "Lab environment", cap: "Lab environment · firewall (pfSense), attacker (Kali), victim server and Splunk" },
+                  ],
+                },
+                {
+                  h: "Detection tests and rule tuning",
+                  items: [
+                    "Detected web attack traffic with **Snort rules** and confirmed the alerts in Splunk",
+                    "**Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments",
+                    "**Improved the rules** using regular expressions (PCRE)",
+                  ],
+                  shots: [{ ...SHOT.idsDetect, label: "Detection result", cap: "Snort flags an XSS attempt and the same alert reaches Splunk" }],
+                },
+              ],
+            },
           },
           {
             label: "Labs",
             body: "**Manual server assessment and reporting** against Korea's critical information infrastructure guide, web penetration testing (XSS, CSRF, SQL injection, web shell upload), DNS log analysis",
-            shots: [
-              { ...SHOT.labServer, label: "Server assessment report", cap: "Excerpt from the manual server assessment report (items U-58 and U-59)" },
-              { ...SHOT.labDns, label: "DNS log analysis", cap: "DNS log analysis lab · path data from the logs drawn as a graph" },
-            ],
+            detail: {
+              category: "KISIA Security Academy",
+              title: "Coursework Labs",
+              lead: ["Labs completed during the KISIA Security Academy (4th cohort), covering **standards-based server assessment**, web penetration testing and log analysis."],
+              role: "Server assessment · Web pentest · Log analysis",
+              period: "2024",
+              sections: [
+                {
+                  h: "Manual server assessment",
+                  items: ["**Assessed a server manually** against Korea's critical information infrastructure guide and wrote up each item's status and verdict in a **results report**."],
+                  shots: [{ ...SHOT.labServer, label: "Server assessment report", cap: "Excerpt from the manual server assessment report (items U-58 and U-59)" }],
+                },
+                {
+                  h: "Web penetration testing",
+                  items: ["Practised XSS, CSRF, SQL injection, blind SQL injection and web shell upload in a lab environment."],
+                },
+                {
+                  h: "DNS log analysis",
+                  items: ["Extracted path data from DNS logs and **visualised it as a graph**."],
+                  shots: [{ ...SHOT.labDns, label: "DNS log analysis", cap: "DNS log analysis lab · path data from the logs drawn as a graph" }],
+                },
+              ],
+            },
           },
         ],
       },

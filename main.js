@@ -60,13 +60,13 @@
       <span class="ob__video-thumb ob__doc-thumb"><img src="${esc(d.thumb || d.src)}" alt="" loading="lazy"></span>
       <span class="ob__video-text"><small>${esc(d.label || U.doc)}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || U.zoom)}</em></span>
     </button>`;
-  // 화면 그림 묶음: 작은 미리보기 + 짧은 설명. 누르면 크게 보입니다. (교육 · 교육 중 프로젝트)
+  // 화면 그림 묶음: 작은 미리보기 + 짧은 설명. 누르면 크게 보입니다. (교육 · 교육 중 프로젝트의 자세히 보기 안)
   const shotStrip = (list) =>
     (list || []).length
       ? `<div class="shots">${list
           .map(
             (s) => `<button class="shot" type="button" data-zoom="${esc(s.src)}" data-cap="${esc(s.cap || s.label)}" data-wide>
-          <img src="${esc(s.thumb || s.src)}" alt="" loading="lazy"><span>${esc(s.label)}</span></button>`
+          <img src="${esc(s.thumb || s.src)}" alt=""><span>${esc(s.label)}</span></button>`
           )
           .join("")}</div>`
       : "";
@@ -188,7 +188,6 @@
             ${r.body ? `<p>${rich(r.body)}</p>` : ""}
             ${(r.tags || []).length ? `<ul class="edu__tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
             ${r.note ? `<p class="edu__note">${esc(r.note)}</p>` : ""}
-            ${shotStrip(r.shots || (r.detail ? r.detail.sections.flatMap((s) => s.shots || []) : []))}
             ${r.detail ? `<button class="edu__open" type="button" data-edu="${gi}-${ri}">${esc(U.more)} ↗</button>` : ""}
           </div></div>`
           )
