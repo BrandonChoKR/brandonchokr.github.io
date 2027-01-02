@@ -141,6 +141,29 @@ html[lang="en"] .ob__proj dl div { grid-template-columns: 66px minmax(0, 1fr); }
 @media (max-width: 860px) { .books { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
 @media (max-width: 560px) { .books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
 
+/* 교육 · 교육 중 프로젝트: 책장 아래에 한 단계 작게 놓는 묶음. 왼쪽에 기관, 오른쪽에 이름표와 내용. */
+.edu { margin-top: 96px; }
+.edu__title { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.5; }
+.edu__lead { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+.edu__list { margin-top: 24px; border-top: 1px solid var(--ink); }
+.edu__group { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.edu__org h4 { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.5; }
+.edu__org p { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.edu__rows { display: grid; gap: 20px; }
+.edu__row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
+.edu__row .edu__label { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.edu__row h5 { font-size: 15.5px; font-weight: 700; line-height: 1.55; margin-bottom: 2px; }
+.edu__row p { font-size: 14.5px; line-height: 1.75; color: var(--ink-2); }
+.edu__row p strong { color: var(--ink); }
+.edu__row .edu__note { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.edu__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.edu__tags li { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 2px 11px; }
+.edu__open { margin-top: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; border: 1px solid var(--ink); border-radius: 99px; padding: 3px 12px; }
+.edu__open:hover, .edu__open:focus-visible { background: var(--ink); color: #fff; }
+html[lang="en"] .edu__row { grid-template-columns: 118px minmax(0, 1fr); }
+@media (max-width: 860px) { .edu__group { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .edu { margin-top: 64px; } .edu__row, html[lang="en"] .edu__row { grid-template-columns: 1fr; } }
+
 /* Fit */
 .fit { margin-top: 48px; border-top: 1px solid var(--ink); }
 .fit li { display: grid; grid-template-columns: 110px 1fr; padding: 34px 0; border-bottom: 1px solid var(--line); }
@@ -194,7 +217,7 @@ html[lang="en"] .ob__proj dl div { grid-template-columns: 66px minmax(0, 1fr); }
 .ob h2 { font-size: clamp(24px, 2.6vw, 32px); }
 .ob__lead { display: grid; gap: 10px; margin-top: 18px; color: var(--ink-2); }
 .ob__role { margin: 26px 0 10px; padding-top: 18px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
-.ob__role span { color: var(--muted); }
+.ob__role span { color: var(--muted); white-space: nowrap; }
 .ob section + section { margin-top: 30px; }
 .ob h3 { font-size: 13px; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
 .ob li { padding-left: 16px; position: relative; color: var(--ink-2); font-size: 15px; }
@@ -249,6 +272,9 @@ html[lang="en"] .ob__proj dl div { grid-template-columns: 66px minmax(0, 1fr); }
 .ob__nav { display: flex; justify-content: center; align-items: center; gap: 22px; padding: 14px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: 14px; color: var(--muted); }
 .ob__nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); text-align: center; }
 .ob__nav button:hover { background: var(--navy); color: #fff; }
+/* 교육 중 프로젝트처럼 한 건만 여는 상세 창: 이전·다음 줄을 숨기고, 맨 아래에 안내 문장을 둡니다. */
+.modal.is-single .ob__nav { display: none; }
+.ob__foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 .nav nav a.is-on { color: var(--accent); }
 .nav.is-solid nav a.is-on { color: var(--accent-l); }

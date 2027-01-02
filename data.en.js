@@ -25,6 +25,7 @@ window.PORTFOLIO_EN = {
     video: "Video",
     doc: "Evidence",
     zoom: "Click to enlarge",
+    more: "View details",
   },
 
   hero: {
@@ -487,6 +488,88 @@ window.PORTFOLIO_EN = {
             },
           ],
         },
+      },
+    ],
+  },
+
+  // Education & course projects: a smaller block under the bookshelf (same shape as data.js).
+  edu: {
+    title: "Education & Course Projects",
+    lead: "The technical foundation I built through my degree and training, before joining STEALIEN.",
+    groups: [
+      {
+        org: "Macquarie University",
+        meta: "Cybersecurity · Graduated 2024",
+        rows: [
+          {
+            label: "University project",
+            title: "Vulnerability Assessment & Penetration Test for an Australian Company",
+            body: "Assessed an Australian company's actual platform, found **account enumeration and email verification bypass** flaws, and delivered the remediation advice as a **technical report**.",
+            note: "Team of 5 · Vulnerability analysis and technical report",
+            detail: {
+              category: "Course project",
+              title: "Vulnerability Assessment\n& Penetration Test\nfor an Australian Company",
+              lead: [
+                "While studying at Macquarie University, I worked with an Australian company to **assess the security of its actual platform**.",
+                "In a team of five I handled **vulnerability analysis and the technical report**, documenting the findings and remediation advice.",
+              ],
+              role: "Vulnerability analysis · Technical report",
+              period: "Team of 5",
+              sections: [
+                {
+                  h: "Findings",
+                  items: [
+                    "**Account enumeration**: login error responses differed for registered and unregistered emails, letting an attacker build a list of valid accounts. (CWE-204, OWASP OTG-IDENT-004)",
+                    "**Email verification bypass**: the platform could be entered without a verified code, and member search then **exposed other members' phone numbers and email addresses**.",
+                  ],
+                },
+                {
+                  h: "Recommendations",
+                  items: [
+                    "Two-factor authentication (2FA)",
+                    "Periodic security testing with a **designated security owner**",
+                    "A feedback loop from test results into development and testing",
+                    "Security training for staff and users",
+                  ],
+                },
+                {
+                  h: "Governance review (team deliverable)",
+                  items: ["Reviewed the company's security policy register and mapped it against an **ISO 27001 control checklist**."],
+                },
+              ],
+              foot: "The company's name and screens are omitted to protect the client.",
+            },
+          },
+        ],
+      },
+      {
+        org: "KISIA Security Academy, 4th cohort",
+        meta: "2024",
+        rows: [
+          {
+            label: "Coursework",
+            tags: [
+              "Critical information infrastructure vulnerability checks (technical and administrative)",
+              "Manual OS and DBMS assessment",
+              "Security monitoring",
+              "Incident response",
+              "Malware analysis",
+              "Web and network security with penetration testing",
+              "AWS cloud",
+              "Information security law and policy",
+            ],
+          },
+          {
+            label: "Team project",
+            title: "Intrusion detection lab (pfSense · Snort · Splunk)",
+            body: "Built and integrated a firewall, intrusion detection and log analysis environment. **Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments, then **improved the rules**.",
+            note: "Team of 6 · Lab setup and Snort rules",
+          },
+          {
+            label: "Labs",
+            body: "**Manual server assessment and reporting** against Korea's critical information infrastructure guide, web penetration testing (XSS, CSRF, SQL injection, web shell upload), DNS log analysis",
+          },
+        ],
       },
     ],
   },

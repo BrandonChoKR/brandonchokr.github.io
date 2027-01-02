@@ -162,6 +162,30 @@
       )
       .join("");
 
+    // 교육 · 교육 중 프로젝트: 왼쪽에 기관, 오른쪽에 내용. detail이 있는 줄에는 "상세 보기" 버튼이 붙습니다.
+    const E = D.edu;
+    $("edu").hidden = !E;
+    if (E) {
+      $("eduTitle").textContent = E.title;
+      $("eduLead").innerHTML = rich(E.lead);
+      $("eduList").innerHTML = E.groups
+        .map(
+          (g, gi) => `<section class="edu__group"><div class="edu__org"><h4>${esc(g.org)}</h4><p>${esc(g.meta)}</p></div>
+        <div class="edu__rows">${g.rows
+          .map(
+            (r, ri) => `<div class="edu__row"><p class="edu__label">${esc(r.label)}</p><div>
+            ${r.title ? `<h5>${esc(r.title)}</h5>` : ""}
+            ${r.body ? `<p>${rich(r.body)}</p>` : ""}
+            ${(r.tags || []).length ? `<ul class="edu__tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+            ${r.note ? `<p class="edu__note">${esc(r.note)}</p>` : ""}
+            ${r.detail ? `<button class="edu__open" type="button" data-edu="${gi}-${ri}">${esc(U.more)} ↗</button>` : ""}
+          </div></div>`
+          )
+          .join("")}</div></section>`
+        )
+        .join("");
+    }
+
     // Fit
     $("fitTitle").textContent = D.fit.title;
     $("fitLead").innerHTML = rich(D.fit.lead);
@@ -193,7 +217,7 @@
       .join("");
     $("copy").textContent = `© ${new Date().getFullYear()} ${P.name} · PORTFOLIO`;
 
-    document.querySelectorAll(".timeline li, .book, .fit li, .value, .stat").forEach((el) => {
+    document.querySelectorAll(".timeline li, .book, .edu__group, .fit li, .value, .stat").forEach((el) => {
       el.classList.add("reveal");
       io.observe(el);
     });
@@ -223,20 +247,17 @@
     $("badge").addEventListener("mouseleave", () => $("badge").classList.remove("is-flipped"));
   }
 
-  // 펼친 책
+  // 펼친 책: 책장의 책(openWork)과 교육 중 프로젝트(openEdu)가 같은 틀(showBook)을 씁니다.
   const modal = $("modal");
   let cur = 0;
-  const openWork = (i) => {
-    const n = D.work.items.length;
-    cur = (i + n) % n;
-    const w = D.work.items[cur];
+  const showBook = (eyebrow, w) => {
     $("modalBody").innerHTML = `
       <div class="ob__page ob__page--l">
-        <p class="eyebrow">${num(cur + 1)} — ${esc(w.category)}</p>
+        <p class="eyebrow">${esc(eyebrow)}</p>
         <h2>${br(w.title)}</h2>
         <div class="ob__lead">${paras(w.detail.lead || w.summary)}</div>
         <p class="ob__role"><b>${esc(w.detail.role)}</b><span>${esc(w.detail.period)}</span></p>
-        <ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>
+        ${(w.detail.tasks || []).length ? `<ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
       </div>
       <div class="ob__page ob__page--r">${w.detail.sections
         .map(
@@ -249,20 +270,37 @@
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
           ${(s.links || []).length ? `<p class="ob__links">${s.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}</section>`
         )
-        .join("")}</div>`;
-    $("modalCount").textContent = `${num(cur + 1)} / ${num(n)}`;
+        .join("")}${w.detail.foot ? `<p class="ob__foot">${rich(w.detail.foot)}</p>` : ""}</div>`;
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
   };
+  const openWork = (i) => {
+    const n = D.work.items.length;
+    cur = (i + n) % n;
+    const w = D.work.items[cur];
+    modal.classList.remove("is-single");
+    $("modalCount").textContent = `${num(cur + 1)} / ${num(n)}`;
+    showBook(`${num(cur + 1)} — ${w.category}`, w);
+  };
+  // 교육 중 프로젝트는 한 건씩 열리므로 이전·다음 버튼을 숨깁니다. key는 "묶음 번호-줄 번호"입니다.
+  const openEdu = (key) => {
+    const [g, r] = key.split("-").map(Number);
+    const d = D.edu.groups[g].rows[r].detail;
+    modal.classList.add("is-single");
+    showBook(d.category, { title: d.title, detail: d });
+  };
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-i]");
+    const u = e.target.closest("[data-edu]");
     if (t) openWork(+t.dataset.i);
+    else if (u) openEdu(u.dataset.edu);
     if (e.target === modal) modal.close();
   });
   $("modalClose").addEventListener("click", () => modal.close());
   $("modalPrev").addEventListener("click", () => openWork(cur - 1));
   $("modalNext").addEventListener("click", () => openWork(cur + 1));
   modal.addEventListener("keydown", (e) => {
+    if (modal.classList.contains("is-single")) return;
     if (e.key === "ArrowLeft") openWork(cur - 1);
     if (e.key === "ArrowRight") openWork(cur + 1);
   });
