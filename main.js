@@ -3,7 +3,25 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const br = (s) => esc(s).replace(/\n/g, "<br>");
-  const paras = (arr) => arr.map((p) => `<p>${br(p)}</p>`).join("");
+  // 본문 표기: **굵게**, {강조색}, 줄바꿈(\n)
+  const rich = (s) =>
+    esc(s)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\{(.+?)\}/g, "<em>$1</em>")
+      .replace(/\n/g, "<br>");
+  // 문자열 하나 또는 배열(한 칸이 한 단락)을 <p> 단락으로 만듭니다.
+  const paras = (v) => [].concat(v || []).map((p) => `<p>${rich(p)}</p>`).join("");
+  // 선 아이콘 (24×24, 선 굵기는 CSS .ic에서 정합니다)
+  const ICON = {
+    shield: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.4"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    layers: '<path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/>',
+    share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+    phone: '<path d="M6.6 3h3.1l1.5 4.2-2 1.4a12.5 12.5 0 0 0 6.2 6.2l1.4-2 4.2 1.5v3.1a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 4.6 5.1 2 2 0 0 1 6.6 3z"/>',
+  };
+  const icon = (name) => (ICON[name] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>` : "");
   const num = (n) => String(n).padStart(2, "0");
   // "A · B" → 구절 단위로만 줄이 바뀌도록 묶습니다.
   const phrases = (s) =>
@@ -65,19 +83,19 @@
 
   // About
   $("aboutTitle").textContent = D.about.title;
-  $("aboutLead").textContent = D.about.lead;
+  $("aboutLead").innerHTML = rich(D.about.lead);
   $("timeline").innerHTML = D.about.steps
     .map(
       (s) => `<li><div class="tl__when">${br(s.when)}</div><div class="tl__dot"></div>
       <div class="tl__body"><p class="tl__role">${esc(s.role)}${s.len ? ` <small>${esc(s.len)}</small>` : ""}</p>
-      <h3>${esc(s.title)}</h3><p>${br(s.body)}</p></div></li>`
+      <h3>${esc(s.title)}</h3><div class="tl__text">${paras(s.body)}</div></div></li>`
     )
     .join("");
   $("aboutClosing").innerHTML = paras(D.about.closing);
 
   // Work
   $("workTitle").textContent = D.work.title;
-  $("workLead").textContent = D.work.lead;
+  $("workLead").innerHTML = rich(D.work.lead);
   $("books").innerHTML = D.work.items
     .map(
       (w, i) => `<article class="book"><button class="book__cover" type="button" data-i="${i}" aria-label="${num(i + 1)} ${esc(w.title.replace(/\n/g, " "))} 펼쳐 보기">
@@ -86,7 +104,7 @@
           <span class="book__title">${br(w.coverTitle || w.title)}</span>
           <span class="book__meta"><span>${phrases(w.sub)}</span><i class="book__arrow">↗</i></span>
         </span>
-      </button><p>${esc(w.summary)}</p></article>`
+      </button><p>${rich(w.summary)}</p></article>`
     )
     .join("");
   // 영상 카드: 썸네일 + 제목. 누르면 새 탭에서 영상이 열립니다.
@@ -108,8 +126,8 @@
       <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
       <dl>
         ${p.org ? `<div><dt>${esc(p.orgLabel || "주관기관")}</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
-        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b${p.roleTone ? ` class="is-${esc(p.roleTone)}"` : ""}>${esc(p.role)}</b>${esc(p.scope || "")}</dd></div>` : ""}
-        ${(p.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
+        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b${p.roleTone ? ` class="is-${esc(p.roleTone)}"` : ""}>${esc(p.role)}</b>${rich(p.scope || "")}</dd></div>` : ""}
+        ${(p.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join("")}
       </dl>
       ${p.video ? videoCard(p.video) : ""}
       ${p.doc ? docCard(p.doc) : ""}
@@ -124,16 +142,16 @@
       <div class="ob__page ob__page--l">
         <p class="eyebrow">${num(cur + 1)} — ${esc(w.category)}</p>
         <h2>${br(w.title)}</h2>
-        <p class="ob__lead">${esc(w.detail.lead || w.summary)}</p>
+        <div class="ob__lead">${paras(w.detail.lead || w.summary)}</div>
         <p class="ob__role"><b>${esc(w.detail.role)}</b><span>${esc(w.detail.period)}</span></p>
-        <ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <ul class="ob__tasks">${w.detail.tasks.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>
       </div>
       <div class="ob__page ob__page--r">${w.detail.sections
         .map(
           (s) => `<section><h3>${esc(s.h)}</h3>${(s.projects || []).map(projectBlock).join("")}
-          ${s.note ? `<p class="ob__note">${esc(s.note)}</p>` : ""}
+          ${s.note ? `<p class="ob__note">${rich(s.note)}</p>` : ""}
           ${(s.kpis || []).length ? `<div class="ob__kpis">${s.kpis.map((k) => `<div class="ob__kpi"><small>${esc(k.label)}</small><strong>${esc(k.value)}</strong>${k.target ? `<em>${esc(k.target)}</em>` : ""}</div>`).join("")}</div>` : ""}
-          ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+          ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
           ${s.video ? videoCard(s.video) : ""}
           ${[].concat(s.doc || [], s.docs || []).map(docCard).join("")}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
@@ -172,10 +190,10 @@
 
   // Fit
   $("fitTitle").textContent = D.fit.title;
-  $("fitLead").textContent = D.fit.lead;
+  $("fitLead").innerHTML = rich(D.fit.lead);
   $("fitList").innerHTML = D.fit.items
     .map(
-      (f, i) => `<li><span class="fit__no">${num(i + 1)}</span><div><h3>${esc(f.title)}</h3><p>${br(f.body)}</p>
+      (f, i) => `<li><span class="fit__no">${num(i + 1)}</span><div><h3>${esc(f.title)}</h3><p>${rich(f.body)}</p>
       <div class="fit__tags">${f.projects
         .map((n) => `<button data-i="${n - 1}">PROJECT ${num(n)}</button>`)
         .join("")}</div></div></li>`
@@ -183,20 +201,21 @@
     .join("");
 
   // Values
-  $("quote").textContent = D.values.quote;
-  $("valuesBody").textContent = D.values.body;
+  $("quote").innerHTML = rich(D.values.quote);
+  $("valuesBody").innerHTML = paras(D.values.body);
   $("valuesList").innerHTML = D.values.items
-    .map((v, i) => `<div class="value"><span>${num(i + 1)}</span><h3>${br(v.title)}</h3><p>${br(v.body)}</p></div>`)
+    .map((v) => `<article class="value">${icon(v.icon)}<h3>${br(v.title)}</h3><p>${rich(v.body)}</p></article>`)
     .join("");
 
   // Contact
   const C = D.contact;
-  $("contactMsg").innerHTML = paras(C.message);
+  $("contactLead").innerHTML = rich(C.lead);
+  $("contactSub").innerHTML = rich(C.sub);
   $("contactName").textContent = P.name;
   $("contactLinks").innerHTML = [
-    C.phone && `<a href="tel:${esc(C.phone)}">${esc(C.phone)}</a>`,
-    C.email && `<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`,
-    ...C.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
+    C.email && `<a href="mailto:${esc(C.email)}">${icon("mail")}${esc(C.email)}</a>`,
+    C.phone && `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, "").replace(/^0/, "+82"))}">${icon("phone")}${esc(C.phone)}</a>`,
+    ...(C.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
   ].filter(Boolean).join("");
   $("copy").textContent = `© ${new Date().getFullYear()} ${P.name} · PORTFOLIO`;
 
