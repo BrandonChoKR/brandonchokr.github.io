@@ -18,6 +18,19 @@ const LINK = {
 };
 // 연락처: 한국어 · 영어 화면이 함께 씁니다.
 const CONTACT = { email: "hg024710@gmail.com", phone: "+82 10-4090-6880" };
+// 교육 · 교육 중 프로젝트의 화면 그림: 한국어 · 영어 화면이 함께 씁니다. (src 큰 그림, thumb 미리보기)
+// 예전 포트폴리오에서 꺼낸 사본이며, 고객사 로고는 잘라 내고 기업명 · 이메일 · 장비 식별 번호는 가렸습니다.
+const shot = (name) => ({ src: `assets/edu-${name}.jpg`, thumb: `assets/edu-${name}-thumb.jpg` });
+const SHOT = {
+  login: shot("pentest-login"),
+  verify: shot("pentest-verify"),
+  iso: shot("iso27001-checklist"),
+  idsNet: shot("ids-network"),
+  idsLab: shot("ids-lab"),
+  idsDetect: shot("ids-detect"),
+  labServer: shot("lab-server-check"),
+  labDns: shot("lab-dns-graph"),
+};
 
 window.PORTFOLIO = {
   meta: {
@@ -544,6 +557,11 @@ window.PORTFOLIO = {
                     "**계정 열거**: 로그인 실패 응답이 가입 여부에 따라 달라, 공격자가 가입된 이메일 목록을 추려낼 수 있었습니다. (CWE-204, OWASP OTG-IDENT-004)",
                     "**이메일 인증 우회**: 인증 코드를 검증받지 않고도 플랫폼에 들어갈 수 있었고, 회원 검색으로 다른 회원의 **전화번호와 이메일이 노출**됐습니다.",
                   ],
+                  // label: 미리보기 아래 글 · cap: 크게 볼 때 아래 글
+                  shots: [
+                    { ...SHOT.login, label: "로그인 오류 메시지 비교", cap: "계정 열거 · 가입 여부에 따라 로그인 오류 메시지가 달라지는 화면 (계정 정보는 가림)" },
+                    { ...SHOT.verify, label: "이메일 인증 화면", cap: "이메일 인증 코드 입력 화면 · 인증 우회를 확인한 단계" },
+                  ],
                 },
                 {
                   h: "개선 권고",
@@ -555,11 +573,12 @@ window.PORTFOLIO = {
                   ],
                 },
                 {
-                  h: "관리 체계 점검 (팀 결과물)",
+                  h: "관리 체계 점검",
                   items: ["고객사의 보안 정책 목록을 검토하고, **ISO 27001 통제항목 점검표**로 정책과 통제항목을 대조했습니다."],
+                  shots: [{ ...SHOT.iso, label: "ISO 27001 점검표", cap: "영문 보고서에 실은 ISO 27001 통제항목 점검표 (기업명은 가림)" }],
                 },
               ],
-              foot: "고객사 보호를 위해 기업명과 화면은 싣지 않았습니다.",
+              foot: "고객사 보호를 위해 기업명과 로고, 계정 정보는 가렸습니다.",
             },
           },
         ],
@@ -586,10 +605,19 @@ window.PORTFOLIO = {
             title: "침입 탐지 환경 구축 (pfSense · Snort · Splunk)",
             body: "방화벽, 침입 탐지, 로그 분석 환경을 직접 구축해 연동했습니다. 공백 삽입, URL 인코딩, 주석 삽입으로 **탐지가 우회되는 것을 확인한 뒤 규칙을 개선**했습니다.",
             note: "6명 팀 · 환경 구축과 Snort 규칙 작성 담당",
+            shots: [
+              { ...SHOT.idsNet, label: "방화벽 구간 구성", cap: "pfSense 방화벽 콘솔 · WAN, LAN, 공격자, Splunk, 피해 서버 구간을 나눈 구성" },
+              { ...SHOT.idsLab, label: "실습 환경", cap: "실습 환경 · 방화벽(pfSense), 공격자(Kali), 피해 서버, Splunk" },
+              { ...SHOT.idsDetect, label: "탐지 결과", cap: "Snort가 XSS 시도를 탐지하고, 같은 기록이 Splunk로 전달된 화면" },
+            ],
           },
           {
             label: "실습",
             body: "주요정보통신기반시설 가이드 기준 **서버 수동 진단과 결과보고서 작성**, 웹 모의해킹(XSS, CSRF, SQL Injection, 웹쉘 업로드), DNS 로그 분석",
+            shots: [
+              { ...SHOT.labServer, label: "서버 진단 결과보고서", cap: "서버 수동 진단 결과보고서 일부 (U-58, U-59 항목)" },
+              { ...SHOT.labDns, label: "DNS 로그 분석", cap: "DNS 로그 분석 실습 · 로그의 경로 정보를 그래프로 그린 결과" },
+            ],
           },
         ],
       },

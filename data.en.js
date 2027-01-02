@@ -522,6 +522,11 @@ window.PORTFOLIO_EN = {
                     "**Account enumeration**: login error responses differed for registered and unregistered emails, letting an attacker build a list of valid accounts. (CWE-204, OWASP OTG-IDENT-004)",
                     "**Email verification bypass**: the platform could be entered without a verified code, and member search then **exposed other members' phone numbers and email addresses**.",
                   ],
+                  // label: text under the thumbnail · cap: text under the enlarged image
+                  shots: [
+                    { ...SHOT.login, label: "Login error messages", cap: "Account enumeration · the login error differs depending on whether the account exists (account details masked)" },
+                    { ...SHOT.verify, label: "Email verification step", cap: "Email verification code prompt · the step where the bypass was confirmed" },
+                  ],
                 },
                 {
                   h: "Recommendations",
@@ -533,11 +538,12 @@ window.PORTFOLIO_EN = {
                   ],
                 },
                 {
-                  h: "Governance review (team deliverable)",
+                  h: "Governance review",
                   items: ["Reviewed the company's security policy register and mapped it against an **ISO 27001 control checklist**."],
+                  shots: [{ ...SHOT.iso, label: "ISO 27001 checklist", cap: "ISO 27001 control checklist from the report (company name masked)" }],
                 },
               ],
-              foot: "The company's name and screens are omitted to protect the client.",
+              foot: "The company's name, logo and account details are masked to protect the client.",
             },
           },
         ],
@@ -564,10 +570,19 @@ window.PORTFOLIO_EN = {
             title: "Intrusion detection lab (pfSense · Snort · Splunk)",
             body: "Built and integrated a firewall, intrusion detection and log analysis environment. **Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments, then **improved the rules**.",
             note: "Team of 6 · Lab setup and Snort rules",
+            shots: [
+              { ...SHOT.idsNet, label: "Firewall segments", cap: "pfSense firewall console · separate WAN, LAN, attacker, Splunk and victim segments" },
+              { ...SHOT.idsLab, label: "Lab environment", cap: "Lab environment · firewall (pfSense), attacker (Kali), victim server and Splunk" },
+              { ...SHOT.idsDetect, label: "Detection result", cap: "Snort flags an XSS attempt and the same alert reaches Splunk" },
+            ],
           },
           {
             label: "Labs",
             body: "**Manual server assessment and reporting** against Korea's critical information infrastructure guide, web penetration testing (XSS, CSRF, SQL injection, web shell upload), DNS log analysis",
+            shots: [
+              { ...SHOT.labServer, label: "Server assessment report", cap: "Excerpt from the manual server assessment report (items U-58 and U-59)" },
+              { ...SHOT.labDns, label: "DNS log analysis", cap: "DNS log analysis lab · path data from the logs drawn as a graph" },
+            ],
           },
         ],
       },

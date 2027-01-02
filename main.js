@@ -60,6 +60,16 @@
       <span class="ob__video-thumb ob__doc-thumb"><img src="${esc(d.thumb || d.src)}" alt="" loading="lazy"></span>
       <span class="ob__video-text"><small>${esc(d.label || U.doc)}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || U.zoom)}</em></span>
     </button>`;
+  // 화면 그림 묶음: 작은 미리보기 + 짧은 설명. 누르면 크게 보입니다. (교육 · 교육 중 프로젝트)
+  const shotStrip = (list) =>
+    (list || []).length
+      ? `<div class="shots">${list
+          .map(
+            (s) => `<button class="shot" type="button" data-zoom="${esc(s.src)}" data-cap="${esc(s.cap || s.label)}" data-wide>
+          <img src="${esc(s.thumb || s.src)}" alt="" loading="lazy"><span>${esc(s.label)}</span></button>`
+          )
+          .join("")}</div>`
+      : "";
   // 사업 블록: 이름 · 기관 · 역할(또는 결과) · 추가 항목(facts) · 영상/증빙 문서(선택)
   const projectBlock = (p) => `<div class="ob__proj">
       <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
@@ -178,6 +188,7 @@
             ${r.body ? `<p>${rich(r.body)}</p>` : ""}
             ${(r.tags || []).length ? `<ul class="edu__tags">${r.tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
             ${r.note ? `<p class="edu__note">${esc(r.note)}</p>` : ""}
+            ${shotStrip(r.shots || (r.detail ? r.detail.sections.flatMap((s) => s.shots || []) : []))}
             ${r.detail ? `<button class="edu__open" type="button" data-edu="${gi}-${ri}">${esc(U.more)} ↗</button>` : ""}
           </div></div>`
           )
@@ -265,6 +276,7 @@
           ${s.note ? `<p class="ob__note">${rich(s.note)}</p>` : ""}
           ${(s.kpis || []).length ? `<div class="ob__kpis">${s.kpis.map((k) => `<div class="ob__kpi"><small>${esc(k.label)}</small><strong>${esc(k.value)}</strong>${k.target ? `<em>${esc(k.target)}</em>` : ""}</div>`).join("")}</div>` : ""}
           ${(s.items || []).length ? `<ul>${s.items.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
+          ${shotStrip(s.shots)}
           ${s.video ? videoCard(s.video) : ""}
           ${[].concat(s.doc || [], s.docs || []).map(docCard).join("")}
           ${(s.images || []).length ? `<div class="ob__gal">${s.images.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
@@ -313,6 +325,7 @@
       $("lightboxImg").src = z.dataset.zoom;
       $("lightboxImg").alt = z.dataset.cap || "";
       $("lightboxCap").textContent = z.dataset.cap || "";
+      lightbox.classList.toggle("is-wide", z.hasAttribute("data-wide")); // 화면 그림은 문서보다 넓게 보여 줍니다.
       lightbox.showModal();
     } else if (e.target === lightbox) lightbox.close();
   });
