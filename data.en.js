@@ -502,25 +502,37 @@ window.PORTFOLIO_EN = {
         meta: "Cybersecurity · Graduated 2024",
         rows: [
           {
-            label: "University project",
+            label: "Industry-partnered project",
             title: "Vulnerability Assessment & Penetration Test for an Australian Company",
-            body: "Assessed an Australian company's actual platform, found **account enumeration and email verification bypass** flaws, and delivered the remediation advice as a **technical report**.",
+            body: "Assessed an Australian company's actual platform, confirmed **account enumeration, an email verification bypass and exposure of member data**, and submitted the recommendations and ISO 27001 review as a **technical report**.",
             note: "Team of 5 · Vulnerability analysis and technical report",
             detail: {
-              category: "Course project",
-              title: "Vulnerability Assessment\n& Penetration Test\nfor an Australian Company",
+              category: "Industry-partnered project",
+              title: "Penetration Test for\nan Australian Company",
               lead: [
-                "While studying at Macquarie University, I worked with an Australian company to **assess the security of its actual platform**.",
-                "In a team of five I handled **vulnerability analysis and the technical report**, documenting the findings and remediation advice.",
+                "While studying at Macquarie University, I worked with an Australian company to **assess the security of its actual membership platform** and recommend improvements.",
+                "The work combined a technical assessment (penetration testing) with a governance review (ISO 27001), and the results were submitted as a **technical report**.",
               ],
               role: "Vulnerability analysis · Technical report",
               period: "Team of 5",
+              tasks: ["Vulnerability analysis of authentication and member features", "Mapping findings to CWE and OWASP references", "ISO 27001 control review", "Technical report writing"],
               sections: [
                 {
-                  h: "Findings",
+                  h: "Engagement overview",
                   items: [
-                    "**Account enumeration**: login error responses differed for registered and unregistered emails, letting an attacker build a list of valid accounts. (CWE-204, OWASP OTG-IDENT-004)",
-                    "**Email verification bypass**: the platform could be entered without a verified code, and member search then **exposed other members' phone numbers and email addresses**.",
+                    "**Target:** a membership platform operated by an Australian company (name withheld)",
+                    "**Objective:** evaluate the platform's security posture and identify remediation actions",
+                    "**Scope:** vulnerability analysis and penetration testing, plus a security policy review",
+                    "**References:** OWASP Testing Guide, CWE, ISO/IEC 27001",
+                    "**Deliverable:** a technical report covering findings, recommendations and the control checklist",
+                  ],
+                },
+                {
+                  h: "Key findings",
+                  items: [
+                    "**Account enumeration:** login failure responses differed depending on whether an account was registered, letting an attacker **collect a list of valid accounts**. Classified under CWE-204 (Observable Response Discrepancy) and OWASP OTG-IDENT-004.",
+                    "**Email verification bypass:** a user could enter the platform without validating the emailed verification code.",
+                    "**Exposure of member data:** after the bypass, member search **returned other members' phone numbers and email addresses**, which we reported as a personal data exposure risk.",
                   ],
                   // label: text under the thumbnail · cap: text under the enlarged image
                   shots: [
@@ -531,15 +543,15 @@ window.PORTFOLIO_EN = {
                 {
                   h: "Recommendations",
                   items: [
-                    "Two-factor authentication (2FA)",
-                    "Periodic security testing with a **designated security owner**",
-                    "A feedback loop from test results into development and testing",
-                    "Security training for staff and users",
+                    "**Stronger authentication:** adopt two-factor authentication (2FA)",
+                    "**Testing regime:** designate a security owner to run periodic penetration tests, with clear responsibility for analysing results and taking corrective action",
+                    "**Preventing recurrence:** a feedback loop that carries findings back into development and testing",
+                    "**Awareness:** security training for staff and users",
                   ],
                 },
                 {
-                  h: "Governance review",
-                  items: ["Reviewed the company's security policy register and mapped it against an **ISO 27001 control checklist**."],
+                  h: "Governance review (ISO 27001)",
+                  items: ["Reviewed the company's security policy register, mapped the policies against an **ISO 27001 control checklist**, and included the checklist in the report."],
                   shots: [{ ...SHOT.iso, label: "ISO 27001 checklist", cap: "ISO 27001 control checklist from the report (company name masked)" }],
                 },
               ],
@@ -567,25 +579,34 @@ window.PORTFOLIO_EN = {
           },
           {
             label: "Team project",
-            title: "Intrusion detection lab (pfSense · Snort · Splunk)",
-            body: "Built and integrated a firewall, intrusion detection and log analysis environment. **Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments, then **improved the rules**.",
+            title: "Intrusion detection lab and rule tuning (pfSense · Snort · Splunk)",
+            body: "Built a detection stack linking a firewall, intrusion detection and log analysis. **Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments, then **rewrote the rules so all three were detected**.",
             note: "Team of 6 · Lab setup and Snort rules",
             detail: {
-              category: "Course project",
-              title: "Intrusion Detection Lab",
+              category: "KISIA Security Academy · Team project",
+              title: "Intrusion Detection\n& Rule Tuning",
               lead: [
-                "A team project in which we built and integrated a **pfSense firewall, Snort intrusion detection and Splunk log analysis** environment, then verified that attack traffic was actually detected.",
-                "In a team of six I handled the **lab setup and the Snort rules**.",
+                "We built a detection stack linking a **firewall (pfSense), intrusion detection (Snort) and log analysis (Splunk)**, then tested it with simulated attacks.",
+                "When small changes to an attack string **slipped past detection (false negatives)**, we rewrote the rules and tested again.",
               ],
-              role: "Lab setup · Snort rules",
+              role: "Detection lab setup · Snort rules",
               period: "Team of 6",
+              tasks: ["Building the detection environment (pfSense · Snort · Splunk)", "Writing Snort detection rules", "Analysing missed detections and improving the rules"],
               sections: [
                 {
-                  h: "Environment",
+                  h: "Project overview",
                   items: [
-                    "**pfSense firewall** separating the WAN, LAN, attacker, Splunk and victim segments",
-                    "Attacker (Kali Linux) and victim server (Metasploitable, DVWA)",
-                    "Snort alerts forwarded over syslog to **Splunk** for analysis",
+                    "**Objective:** verify that attacks are detected and blocked, and that log monitoring works as intended",
+                    "**Stack:** pfSense firewall, Snort intrusion detection, Splunk log analysis",
+                    "**Method:** launch web attacks (SQL injection, XSS) from the attacker segment and check whether they are detected",
+                  ],
+                },
+                {
+                  h: "Detection environment",
+                  items: [
+                    "**Segmentation:** a pfSense firewall separating the WAN, LAN, attacker, Splunk and victim segments, with connectivity checked between them",
+                    "**Attack and target hosts:** attacker (Kali Linux) and victim server (Metasploitable, DVWA)",
+                    "**Log pipeline:** Snort alerts forwarded over syslog to Splunk for monitoring in one place",
                   ],
                   shots: [
                     { ...SHOT.idsNet, label: "Firewall segments", cap: "pfSense firewall console · separate WAN, LAN, attacker, Splunk and victim segments" },
@@ -593,11 +614,19 @@ window.PORTFOLIO_EN = {
                   ],
                 },
                 {
-                  h: "Detection tests and rule tuning",
+                  h: "Detection tests and gaps",
                   items: [
-                    "Detected web attack traffic with **Snort rules** and confirmed the alerts in Splunk",
-                    "**Confirmed that detection could be evaded** by inserting whitespace, URL encoding or comments",
-                    "**Improved the rules** using regular expressions (PCRE)",
+                    "Basic SQL injection and XSS attacks were **detected by the Snort rules** and logged in Splunk",
+                    "**Modified attack strings went undetected** when whitespace was inserted or the payload was URL-encoded",
+                  ],
+                },
+                {
+                  h: "Rule tuning and retest",
+                  items: [
+                    "Rewrote the rules with **regular expressions (PCRE)** to handle whitespace, letter-case and URL-encoded variants",
+                    "Strengthened the SQL injection, blind SQL injection and XSS rules",
+                    "Repeated the whitespace, URL-encoding and comment-insertion attacks and **confirmed all three were detected**",
+                    "Documented the limits of pattern-based detection and ways to improve it",
                   ],
                   shots: [{ ...SHOT.idsDetect, label: "Detection result", cap: "Snort flags an XSS attempt and the same alert reaches Splunk" }],
                 },
@@ -608,24 +637,37 @@ window.PORTFOLIO_EN = {
             label: "Labs",
             body: "**Manual server assessment and reporting** against Korea's critical information infrastructure guide, web penetration testing (XSS, CSRF, SQL injection, web shell upload), DNS log analysis",
             detail: {
-              category: "KISIA Security Academy",
-              title: "Coursework Labs",
-              lead: ["Labs completed during the KISIA Security Academy (4th cohort), covering **standards-based server assessment**, web penetration testing and log analysis."],
+              category: "KISIA Security Academy, 4th cohort",
+              title: "Assessment, Pentest\n& Log Analysis Labs",
+              lead: [
+                "Hands-on labs completed during the KISIA Security Academy (4th cohort), a training programme for information security professionals.",
+                "I carried out **standards-based server assessment with a written report**, web penetration testing and log analysis.",
+              ],
               role: "Server assessment · Web pentest · Log analysis",
               period: "2024",
               sections: [
                 {
-                  h: "Manual server assessment",
-                  items: ["**Assessed a server manually** against Korea's critical information infrastructure guide and wrote up each item's status and verdict in a **results report**."],
+                  h: "Manual server vulnerability assessment",
+                  items: [
+                    "**Standard:** Unix server items of Korea's critical information infrastructure guide",
+                    "**Method:** ran the check commands directly to confirm each setting, then judged whether every item met the standard",
+                    "**Deliverable:** an **assessment report** recording each item's status and the basis for its verdict",
+                  ],
                   shots: [{ ...SHOT.labServer, label: "Server assessment report", cap: "Excerpt from the manual server assessment report (items U-58 and U-59)" }],
                 },
                 {
-                  h: "Web penetration testing",
-                  items: ["Practised XSS, CSRF, SQL injection, blind SQL injection and web shell upload in a lab environment."],
+                  h: "Web application penetration testing",
+                  items: [
+                    "Performed XSS, CSRF, SQL injection, blind SQL injection and web shell upload in a lab environment",
+                    "Analysed how each vulnerability works and how it plays out as an attack scenario",
+                  ],
                 },
                 {
-                  h: "DNS log analysis",
-                  items: ["Extracted path data from DNS logs and **visualised it as a graph**."],
+                  h: "DNS log analysis and visualisation",
+                  items: [
+                    "Extracted path data from DNS logs (awk, sort, sed) to identify **the country each IP finally reached**",
+                    "**Visualised the paths as a directed graph** with Graphviz, removing duplicate paths for clarity",
+                  ],
                   shots: [{ ...SHOT.labDns, label: "DNS log analysis", cap: "DNS log analysis lab · path data from the logs drawn as a graph" }],
                 },
               ],
@@ -685,7 +727,7 @@ window.PORTFOLIO_EN = {
 
   contact: {
     lead: "{Finding vulnerabilities} and {enforcing standards}.\nA security practitioner who does both.",
-    sub: "With experience finding vulnerabilities from an attacker's view and automating security standards as checks,\nI will protect an organization's information assets on solid evidence.",
+    sub: "I pair attacker-minded vulnerability research with automated standards checks to protect information assets on solid evidence.",
     email: CONTACT.email,
     phone: CONTACT.phone,
     linkedin: CONTACT.linkedin,
