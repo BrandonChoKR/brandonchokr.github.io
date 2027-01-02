@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20270102e">
+<link rel="stylesheet" href="style.css?v=20270102f">
 </head>
 <body>
 <header class="nav" id="nav">
@@ -44,8 +44,41 @@
         <ul class="bubbles" id="keywords"></ul>
       </div>
       <div class="badge">
-        <div class="badge__strap"></div>
-        <div class="badge__clip"></div>
+        <!-- 카드 목걸이: 남색 줄 두 가닥이 로즈골드 고리로 모여 카드 구멍에 걸립니다. 줄은 위로 갈수록 옅어집니다. (그림 기준 y=101이 카드 윗변) -->
+        <svg class="badge__lanyard" viewBox="0 0 160 116" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lyFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/></linearGradient>
+            <mask id="lyMask" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="116"><rect width="160" height="116" fill="url(#lyFade)"/></mask>
+            <linearGradient id="lyStrap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1532"/><stop offset=".5" stop-color="#2a3b6e"/><stop offset="1" stop-color="#0b1532"/></linearGradient>
+            <linearGradient id="lyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee8"/><stop offset=".38" stop-color="#e6bdb0"/><stop offset=".72" stop-color="#bf8c7d"/><stop offset="1" stop-color="#ecccc0"/></linearGradient>
+            <linearGradient id="lyGoldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c39283"/><stop offset=".45" stop-color="#f7e4dc"/><stop offset="1" stop-color="#b98577"/></linearGradient>
+            <linearGradient id="lySlot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b0b5"/><stop offset="1" stop-color="#ecd9db"/></linearGradient>
+            <clipPath id="lyClip"><rect width="160" height="107.2"/></clipPath>
+          </defs>
+          <g mask="url(#lyMask)">
+            <g transform="rotate(-20 74 70)">
+              <rect x="68.5" y="-14" width="11" height="86" fill="url(#lyStrap)"/>
+              <path d="M70.7-14V72M77.3-14V72" fill="none" stroke="#e8bfb2" stroke-width=".7" stroke-dasharray="2.6 2.6" opacity=".7"/>
+            </g>
+            <g transform="rotate(20 86 70)">
+              <rect x="80.5" y="-14" width="11" height="86" fill="url(#lyStrap)"/>
+              <path d="M82.7-14V72M89.3-14V72" fill="none" stroke="#e8bfb2" stroke-width=".7" stroke-dasharray="2.6 2.6" opacity=".7"/>
+            </g>
+          </g>
+          <rect x="63" y="104" width="34" height="6.5" rx="3.25" fill="url(#lySlot)"/>
+          <path d="M66.5 105h27" fill="none" stroke="#a9848a" stroke-width=".8" stroke-linecap="round" opacity=".5"/>
+          <g class="ly-metal">
+            <rect x="60" y="62" width="40" height="20" rx="5" fill="url(#lyGold)" stroke="#a97769" stroke-width=".5"/>
+            <path d="M65 65h30" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+            <path d="M65 79.3h30" fill="none" stroke="#8f5f53" stroke-width=".8" stroke-linecap="round" opacity=".22"/>
+            <circle cx="67.5" cy="72" r="1.4" fill="#a97769"/><circle cx="92.5" cy="72" r="1.4" fill="#a97769"/>
+            <rect x="75.5" y="81.5" width="9" height="8" rx="2" fill="url(#lyGoldH)" stroke="#a97769" stroke-width=".4"/>
+            <g clip-path="url(#lyClip)">
+              <rect x="66.9" y="89.4" width="26.2" height="24" rx="9.5" fill="none" stroke="url(#lyGold)" stroke-width="3.8"/>
+              <path d="M73 90.7h14" fill="none" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".65"/>
+            </g>
+          </g>
+        </svg>
         <button class="badge__card" id="badge" aria-label="이력서 카드 뒤집기">
           <div class="badge__face badge__front" id="badgeFront"></div>
           <div class="badge__face badge__back" id="badgeBack"></div>
@@ -126,8 +159,8 @@
   <figure><img id="lightboxImg" alt=""><figcaption id="lightboxCap"></figcaption></figure>
 </dialog>
 
-<script src="data.js?v=20270102e"></script>
-<script src="data.en.js?v=20270102e"></script>
-<script src="main.js?v=20270102e"></script>
+<script src="data.js?v=20270102f"></script>
+<script src="data.en.js?v=20270102f"></script>
+<script src="main.js?v=20270102f"></script>
 </body>
 </html>
