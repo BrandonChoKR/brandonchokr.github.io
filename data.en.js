@@ -31,9 +31,9 @@ window.PORTFOLIO_EN = {
   hero: {
     headline: ["Find weaknesses like an attacker.", "{Defend with standards and automation.}"],
     intro: [
-      "Since January 2027 I have led the **R&D Business Division at STEALIEN as General Team Lead (Acting Division Head)**.",
-      "As Security Business Team Lead, I directed challenge authoring and server operations for **an international CTF joined by 10 ASEAN countries**. As Principal Researcher, I was the **working-level lead of two national R&D projects**.",
-      "A vulnerability I found myself was assigned **a CVE**, and I turned research into **3 patent applications, 6 software registrations and 2 prototypes**.",
+      "Since January 2027 I have led the **R&D Business Division at STEALIEN as General Team Lead (Acting\u00a0Division\u00a0Head)**.",
+      "As Security Business Team Lead, I directed challenge authoring and server operations for **an international CTF joined by 10\u00a0ASEAN countries**. As Principal Researcher, I was the **working-level lead of two national R&D projects**.",
+      "A vulnerability I found myself was assigned **a CVE**, and I turned research into **3\u00a0patent applications, 6\u00a0software registrations and 2\u00a0prototypes**.",
     ],
     stats: [
       { value: "2 yrs 2 mos", label: "Security business & research", desc: "Security Business Team Lead, then Principal Researcher, now General Team Lead (Acting Division Head)", period: "2024.11 – present" },

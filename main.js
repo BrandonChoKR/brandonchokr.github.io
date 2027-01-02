@@ -12,6 +12,10 @@
       .replace(/\n/g, "<br>");
   // 문자열 하나 또는 배열(한 칸이 한 단락)을 <p> 단락으로 만듭니다.
   const paras = (v) => [].concat(v || []).map((p) => `<p>${rich(p)}</p>`).join("");
+  // 첫 화면 소개글: \n은 "줄을 넘긴다면 여기서"라는 표시입니다. 한 줄에 다 들어가면 이어 쓰고,
+  // 넘칠 때는 글자 중간이 아니라 이 자리(쉼표 뒤)에서 줄이 바뀝니다. (.cl 스타일은 style.css)
+  const clauses = (v) =>
+    [].concat(v || []).map((p) => `<p>${String(p).split("\n").map((c) => `<span class="cl">${rich(c.trim())}</span>`).join(" ")}</p>`).join("");
   // 선 아이콘 (24×24, 선 굵기는 CSS .ic에서 정합니다)
   const ICON = {
     shield: '<path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15 10.4"/>',
@@ -110,7 +114,7 @@
 
     // Hero
     $("headline").innerHTML = D.hero.headline.map((l) => esc(l).replace(/\{(.+?)\}/g, "<em>$1</em>")).join("<br>");
-    $("intro").innerHTML = paras(D.hero.intro);
+    $("intro").innerHTML = clauses(D.hero.intro);
     $("stats").innerHTML = D.hero.stats
       .map(
         (s) => `<div class="stat"><strong>${esc(s.value)}</strong><b>${esc(s.label)}</b>
