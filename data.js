@@ -17,7 +17,7 @@ const LINK = {
   kisaCamp: "https://www.instagram.com/p/DL9i-ANSLEq/",
 };
 // 연락처: 한국어 · 영어 화면이 함께 씁니다.
-const CONTACT = { email: "hg024710@gmail.com", phone: "+82 10-4090-6880" };
+const CONTACT = { email: "hg024710@gmail.com", phone: "+82 10-4090-6880", linkedin: "https://www.linkedin.com/in/yongyeop-cho-5a052b243/" };
 // 교육 · 교육 중 프로젝트의 화면 그림: 한국어 · 영어 화면이 함께 씁니다. (src 큰 그림, thumb 미리보기)
 // 예전 포트폴리오에서 꺼낸 사본이며, 고객사 로고는 잘라 내고 기업명 · 이메일 · 장비 식별 번호는 가렸습니다.
 const shot = (name) => ({ src: `assets/edu-${name}.jpg`, thumb: `assets/edu-${name}-thumb.jpg` });
@@ -723,9 +723,10 @@ window.PORTFOLIO = {
   contact: {
     lead: "{취약점을 찾는 기술}과 {기준으로 지키는 점검},\n둘을 함께 다루는 보안 실무자입니다.", // { } 안은 강조색
     sub: "공격자의 시선으로 취약점을 찾아 본 경험과 보안 기준을 점검 항목으로 옮겨 자동화한 경험으로,\n조직의 정보자산을 근거 있게 지키겠습니다.",
-    // 맨 아래 연락처: 이름 옆에 이메일 · 전화번호 순서로 표시됩니다. 비워 두면 표시하지 않습니다.
+    // 맨 아래 연락처: 이름 옆에 이메일 · 전화번호 · 링크드인 순서로 표시됩니다. 비워 두면 표시하지 않습니다.
     email: CONTACT.email,
     phone: CONTACT.phone,
+    linkedin: CONTACT.linkedin,
     links: [], // 추가 링크가 필요하면 { label, url } 형태로 넣습니다
   },
 };

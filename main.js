@@ -21,6 +21,9 @@
     share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
     phone: '<path d="M6.6 3h3.1l1.5 4.2-2 1.4a12.5 12.5 0 0 0 6.2 6.2l1.4-2 4.2 1.5v3.1a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 4.6 5.1 2 2 0 0 1 6.6 3z"/>',
+    // 링크드인 로고: 다른 아이콘(선)과 달리 면으로 채우고, 크기를 맞추려고 조금 줄였습니다.
+    linkedin:
+      '<path fill="currentColor" stroke="none" transform="translate(3 3) scale(.75)" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>',
   };
   const icon = (name) => (ICON[name] ? `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>` : "");
   const num = (n) => String(n).padStart(2, "0");
@@ -221,6 +224,7 @@
     $("contactLinks").innerHTML = [
       C.email && `<a href="mailto:${esc(C.email)}">${icon("mail")}${esc(C.email)}</a>`,
       C.phone && `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, ""))}">${icon("phone")}${esc(C.phone)}</a>`,
+      C.linkedin && `<a href="${esc(C.linkedin)}" target="_blank" rel="noopener">${icon("linkedin")}LinkedIn</a>`,
       ...(C.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
     ]
       .filter(Boolean)

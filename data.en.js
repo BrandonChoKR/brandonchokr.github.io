@@ -688,6 +688,7 @@ window.PORTFOLIO_EN = {
     sub: "With experience finding vulnerabilities from an attacker's view and automating security standards as checks,\nI will protect an organization's information assets on solid evidence.",
     email: CONTACT.email,
     phone: CONTACT.phone,
+    linkedin: CONTACT.linkedin,
     links: [],
   },
 };
