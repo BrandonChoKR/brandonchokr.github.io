@@ -1,5 +1,6 @@
 (() => {
-  const D = window.PORTFOLIO;
+  // 문구: 한국어는 data.js, 영어는 data.en.js. 언어 버튼으로 바꿉니다.
+  const DATA = { ko: window.PORTFOLIO, en: window.PORTFOLIO_EN };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const br = (s) => esc(s).replace(/\n/g, "<br>");
@@ -30,108 +31,199 @@
       .map((t, k, a) => `<span class="ln">${esc(t)}${k < a.length - 1 ? " ·" : ""}</span>`)
       .join(" ");
 
-  document.title = D.meta.title;
-  document.querySelectorAll("[data-slogan]").forEach((el) => (el.textContent = D.meta.slogan));
+  // 언어 정하기: 주소의 ?lang=en → 지난번에 고른 언어 → 한국어 순서
+  const memo = {
+    get: () => { try { return localStorage.getItem("lang"); } catch (e) { return null; } },
+    set: (v) => { try { localStorage.setItem("lang", v); } catch (e) { /* 저장이 막힌 브라우저에서는 이번 화면에만 적용 */ } },
+  };
+  let lang = [new URLSearchParams(location.search).get("lang"), memo.get()].find((v) => v && DATA[v]) || "ko";
+  let D = DATA[lang];
+  let U = D.ui;
 
-  // Hero
-  $("headline").innerHTML = D.hero.headline
-    .map((l) => esc(l).replace(/\{(.+?)\}/g, "<em>$1</em>"))
-    .join("<br>");
-  $("intro").innerHTML = paras(D.hero.intro);
-  $("stats").innerHTML = D.hero.stats
-    .map(
-      (s) => `<div class="stat"><strong>${esc(s.value)}</strong><b>${esc(s.label)}</b>
-      <span>${esc(s.desc)}</span>${s.period ? `<span>${esc(s.period)}</span>` : ""}</div>`
-    )
-    .join("");
-  $("keywords").innerHTML = D.hero.keywords.map((k) => `<li>${esc(k)}</li>`).join("");
+  // 화면에 나타날 때 떠오르는 효과
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+    { threshold: 0.12 }
+  );
 
-  // Badge (front: photo / back: resume)
-  const P = D.profile;
-  const photo = P.photo
-    ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">`
-    : `<div class="badge__initial">${esc(P.name.replace(/[\[\]]/g, "").slice(0, 1))}</div>`;
-  $("badgeFront").innerHTML = `
-    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
-    <div class="badge__photo">${photo}</div>
-    <div class="badge__info"><h3>${esc(P.name)}</h3>
-      <dl>${P.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
-    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
-  const rows = (list) =>
-    list
-      .map(
-        (r) => `<li><time>${esc(r.period)}</time><div><b>${esc(r.org)}</b><span>${esc(r.pos)}</span>
-        ${[r.len, r.tag].filter(Boolean).map((t) => `<i>${esc(t)}</i>`).join("")}</div></li>`
-      )
-      .join("");
-  $("badgeBack").innerHTML = `
-    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
-    <div class="resume">
-      <h3>${esc(P.name)}</h3><p class="resume__sub">${esc(P.sub)}</p>
-      <h4>경력 <small>${esc(P.totalCareer)}</small></h4><ul>${rows(P.careers)}</ul>
-      <h4>학력</h4><ul>${rows(P.educations)}</ul>
-      <h4>${esc(P.certsLabel || "자격증")}</h4><ul>${P.certs
-        .map((c) => `<li><time>${esc(c.date)}</time><div><b>${esc(c.name)}</b><span>${esc(c.issuer)}</span></div></li>`)
-        .join("")}</ul>
-    </div>
-    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
-  $("badge").addEventListener("click", () => $("badge").classList.toggle("is-flipped"));
-  if (matchMedia("(hover:hover)").matches) {
-    $("badge").addEventListener("mouseenter", () => $("badge").classList.add("is-flipped"));
-    $("badge").addEventListener("mouseleave", () => $("badge").classList.remove("is-flipped"));
-  }
-
-  // About
-  $("aboutTitle").textContent = D.about.title;
-  $("aboutLead").innerHTML = rich(D.about.lead);
-  $("timeline").innerHTML = D.about.steps
-    .map(
-      (s) => `<li><div class="tl__when">${br(s.when)}</div><div class="tl__dot"></div>
-      <div class="tl__body"><p class="tl__role">${esc(s.role)}${s.len ? ` <small>${esc(s.len)}</small>` : ""}</p>
-      <h3>${esc(s.title)}</h3><div class="tl__text">${paras(s.body)}</div></div></li>`
-    )
-    .join("");
-  $("aboutClosing").innerHTML = paras(D.about.closing);
-
-  // Work
-  $("workTitle").textContent = D.work.title;
-  $("workLead").innerHTML = rich(D.work.lead);
-  $("books").innerHTML = D.work.items
-    .map(
-      (w, i) => `<article class="book"><button class="book__cover" type="button" data-i="${i}" aria-label="${num(i + 1)} ${esc(w.title.replace(/\n/g, " "))} 펼쳐 보기">
-        <span class="book__frame">
-          <span class="book__cat">${num(i + 1)} — ${esc(w.category)}</span>
-          <span class="book__title">${br(w.coverTitle || w.title)}</span>
-          <span class="book__meta"><span>${phrases(w.sub)}</span><i class="book__arrow">↗</i></span>
-        </span>
-      </button><p>${rich(w.summary)}</p></article>`
-    )
-    .join("");
   // 영상 카드: 썸네일 + 제목. 누르면 새 탭에서 영상이 열립니다.
   const videoCard = (v) => {
     const id = (String(v.url).match(/(?:[?&]v=|youtu\.be\/|\/embed\/)([\w-]{11})/) || [])[1];
     const thumb = v.thumb || (id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "");
     return `<a class="ob__video" href="${esc(v.url)}" target="_blank" rel="noopener">
       <span class="ob__video-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : ""}<i aria-hidden="true"></i></span>
-      <span class="ob__video-text"><small>${esc(v.label || "영상")}</small><strong>${esc(v.title)}</strong><em>${esc(v.note || "YouTube")} ↗</em></span>
+      <span class="ob__video-text"><small>${esc(v.label || U.video)}</small><strong>${esc(v.title)}</strong><em>${esc(v.note || "YouTube")} ↗</em></span>
     </a>`;
   };
   // 증빙 문서 카드: 문서 윗부분 미리보기 + 제목. 누르면 문서 전체가 크게 보입니다.
   const docCard = (d) => `<button class="ob__video ob__doc" type="button" data-zoom="${esc(d.src)}" data-cap="${esc(d.cap || d.title)}">
       <span class="ob__video-thumb ob__doc-thumb"><img src="${esc(d.thumb || d.src)}" alt="" loading="lazy"></span>
-      <span class="ob__video-text"><small>${esc(d.label || "증빙 문서")}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || "눌러서 크게 보기")}</em></span>
+      <span class="ob__video-text"><small>${esc(d.label || U.doc)}</small><strong>${esc(d.title)}</strong><em>${esc(d.note || U.zoom)}</em></span>
     </button>`;
   // 사업 블록: 이름 · 기관 · 역할(또는 결과) · 추가 항목(facts) · 영상/증빙 문서(선택)
   const projectBlock = (p) => `<div class="ob__proj">
       <h4>${esc(p.name)}${p.kind ? ` <span>${esc(p.kind)}</span>` : ""}</h4>
       <dl>
-        ${p.org ? `<div><dt>${esc(p.orgLabel || "주관기관")}</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
-        ${p.role ? `<div><dt>${esc(p.roleLabel || "역할")}</dt><dd><b${p.roleTone ? ` class="is-${esc(p.roleTone)}"` : ""}>${esc(p.role)}</b>${rich(p.scope || "")}</dd></div>` : ""}
+        ${p.org ? `<div><dt>${esc(p.orgLabel || U.org)}</dt><dd><strong>${esc(p.org)}</strong></dd></div>` : ""}
+        ${p.role ? `<div><dt>${esc(p.roleLabel || U.role)}</dt><dd><b${p.roleTone ? ` class="is-${esc(p.roleTone)}"` : ""}>${esc(p.role)}</b>${rich(p.scope || "")}</dd></div>` : ""}
         ${(p.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join("")}
       </dl>
       ${p.video ? videoCard(p.video) : ""}
       ${p.doc ? docCard(p.doc) : ""}
     </div>`;
+
+  // 화면 전체를 지금 언어의 문구로 채웁니다. 언어를 바꿀 때마다 다시 부릅니다.
+  const render = () => {
+    D = DATA[lang];
+    U = D.ui;
+    const P = D.profile;
+    document.documentElement.lang = lang;
+    document.title = D.meta.title;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = D.meta.description;
+    document.querySelectorAll("[data-slogan]").forEach((el) => (el.textContent = D.meta.slogan));
+
+    // 메뉴와 버튼 이름표
+    document.querySelectorAll("#navLinks a").forEach((a, i) => (a.textContent = U.nav[i]));
+    $("burger").setAttribute("aria-label", U.menu);
+    $("badge").setAttribute("aria-label", U.flip);
+    $("modalClose").setAttribute("aria-label", U.close);
+    $("modalPrev").setAttribute("aria-label", U.prev);
+    $("modalNext").setAttribute("aria-label", U.next);
+    $("lightbox").setAttribute("aria-label", U.zoomAria);
+    $("lightboxClose").setAttribute("aria-label", U.close);
+    $("langBtn").setAttribute("aria-label", U.langAria);
+    $("langBtn").querySelectorAll("[data-lang]").forEach((s) => s.classList.toggle("is-on", s.dataset.lang === lang));
+
+    // Hero
+    $("headline").innerHTML = D.hero.headline.map((l) => esc(l).replace(/\{(.+?)\}/g, "<em>$1</em>")).join("<br>");
+    $("intro").innerHTML = paras(D.hero.intro);
+    $("stats").innerHTML = D.hero.stats
+      .map(
+        (s) => `<div class="stat"><strong>${esc(s.value)}</strong><b>${esc(s.label)}</b>
+      <span>${esc(s.desc)}</span>${s.period ? `<span>${esc(s.period)}</span>` : ""}</div>`
+      )
+      .join("");
+    $("keywords").innerHTML = D.hero.keywords.map((k) => `<li>${esc(k)}</li>`).join("");
+
+    // Badge (front: photo / back: resume)
+    const photo = P.photo
+      ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}">`
+      : `<div class="badge__initial">${esc(P.initial || P.name.slice(0, 1))}</div>`;
+    $("badgeFront").innerHTML = `
+    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
+    <div class="badge__photo">${photo}</div>
+    <div class="badge__info"><h3>${esc(P.name)}</h3>
+      <dl>${P.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div>
+    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
+    const rows = (list) =>
+      list
+        .map(
+          (r) => `<li><time>${esc(r.period)}</time><div><b>${esc(r.org)}</b><span>${esc(r.pos)}</span>
+        ${[r.len, r.tag].filter(Boolean).map((t) => `<i>${esc(t)}</i>`).join("")}</div></li>`
+        )
+        .join("");
+    $("badgeBack").innerHTML = `
+    <div class="badge__head"><span>RESUME</span><span>↻</span></div>
+    <div class="resume">
+      <h3>${esc(P.name)}</h3><p class="resume__sub">${esc(P.sub)}</p>
+      <h4>${esc(U.career)} <small>${esc(P.totalCareer)}</small></h4><ul>${rows(P.careers)}</ul>
+      <h4>${esc(U.education)}</h4><ul>${rows(P.educations)}</ul>
+      <h4>${esc(P.certsLabel)}</h4><ul>${P.certs
+        .map((c) => `<li><time>${esc(c.date)}</time><div><b>${esc(c.name)}</b><span>${esc(c.issuer)}</span></div></li>`)
+        .join("")}</ul>
+    </div>
+    <div class="badge__foot">${esc(D.meta.slogan)}</div>`;
+
+    // About
+    $("aboutTitle").textContent = D.about.title;
+    $("aboutLead").innerHTML = rich(D.about.lead);
+    $("timeline").innerHTML = D.about.steps
+      .map(
+        (s) => `<li><div class="tl__when">${br(s.when)}</div><div class="tl__dot"></div>
+      <div class="tl__body"><p class="tl__role">${esc(s.role)}${s.len ? ` <small>${esc(s.len)}</small>` : ""}</p>
+      <h3>${esc(s.title)}</h3><div class="tl__text">${paras(s.body)}</div></div></li>`
+      )
+      .join("");
+    $("aboutClosing").innerHTML = paras(D.about.closing);
+
+    // Work
+    $("workTitle").textContent = D.work.title;
+    $("workLead").innerHTML = rich(D.work.lead);
+    $("books").innerHTML = D.work.items
+      .map(
+        (w, i) => `<article class="book"><button class="book__cover" type="button" data-i="${i}" aria-label="${num(i + 1)} ${esc(w.title.replace(/\n/g, " "))} ${esc(U.open)}">
+        <span class="book__frame">
+          <span class="book__cat">${num(i + 1)} — ${esc(w.category)}</span>
+          <span class="book__title">${br(w.coverTitle || w.title)}</span>
+          <span class="book__meta"><span>${phrases(w.sub)}</span><i class="book__arrow">↗</i></span>
+        </span>
+      </button><p>${rich(w.summary)}</p></article>`
+      )
+      .join("");
+
+    // Fit
+    $("fitTitle").textContent = D.fit.title;
+    $("fitLead").innerHTML = rich(D.fit.lead);
+    $("fitList").innerHTML = D.fit.items
+      .map(
+        (f, i) => `<li><span class="fit__no">${num(i + 1)}</span><div><h3>${esc(f.title)}</h3><p>${rich(f.body)}</p>
+      <div class="fit__tags">${f.projects.map((n) => `<button data-i="${n - 1}">PROJECT ${num(n)}</button>`).join("")}</div></div></li>`
+      )
+      .join("");
+
+    // Values
+    $("quote").innerHTML = rich(D.values.quote);
+    $("valuesBody").innerHTML = paras(D.values.body);
+    $("valuesList").innerHTML = D.values.items
+      .map((v) => `<article class="value">${icon(v.icon)}<h3>${br(v.title)}</h3><p>${rich(v.body)}</p></article>`)
+      .join("");
+
+    // Contact
+    const C = D.contact;
+    $("contactLead").innerHTML = rich(C.lead);
+    $("contactSub").innerHTML = rich(C.sub);
+    $("contactName").textContent = P.name;
+    $("contactLinks").innerHTML = [
+      C.email && `<a href="mailto:${esc(C.email)}">${icon("mail")}${esc(C.email)}</a>`,
+      C.phone && `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, ""))}">${icon("phone")}${esc(C.phone)}</a>`,
+      ...(C.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
+    ]
+      .filter(Boolean)
+      .join("");
+    $("copy").textContent = `© ${new Date().getFullYear()} ${P.name} · PORTFOLIO`;
+
+    document.querySelectorAll(".timeline li, .book, .fit li, .value, .stat").forEach((el) => {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  };
+  render();
+
+  // 언어 버튼: 누르면 한국어 ↔ 영어. 고른 언어는 기억해 두고, 영어일 때는 주소에 ?lang=en이 붙습니다.
+  if (!DATA.en) $("langBtn").hidden = true;
+  $("langBtn").addEventListener("click", () => {
+    const anchor = [...document.querySelectorAll("main > section")].filter((s) => s.getBoundingClientRect().top <= 80).pop();
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+    lang = lang === "ko" ? "en" : "ko";
+    memo.set(lang);
+    const url = new URL(location.href);
+    if (lang === "ko") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    render();
+    // 보고 있던 영역이 그대로 보이도록 스크롤 위치를 맞춥니다.
+    if (anchor) scrollTo({ top: scrollY + anchor.getBoundingClientRect().top - before, behavior: "instant" });
+  });
+
+  // Badge: 누르거나 마우스를 올리면 뒤집힙니다.
+  $("badge").addEventListener("click", () => $("badge").classList.toggle("is-flipped"));
+  if (matchMedia("(hover:hover)").matches) {
+    $("badge").addEventListener("mouseenter", () => $("badge").classList.add("is-flipped"));
+    $("badge").addEventListener("mouseleave", () => $("badge").classList.remove("is-flipped"));
+  }
+
+  // 펼친 책
   const modal = $("modal");
   let cur = 0;
   const openWork = (i) => {
@@ -188,38 +280,7 @@
   });
   $("lightboxClose").addEventListener("click", () => lightbox.close());
 
-  // Fit
-  $("fitTitle").textContent = D.fit.title;
-  $("fitLead").innerHTML = rich(D.fit.lead);
-  $("fitList").innerHTML = D.fit.items
-    .map(
-      (f, i) => `<li><span class="fit__no">${num(i + 1)}</span><div><h3>${esc(f.title)}</h3><p>${rich(f.body)}</p>
-      <div class="fit__tags">${f.projects
-        .map((n) => `<button data-i="${n - 1}">PROJECT ${num(n)}</button>`)
-        .join("")}</div></div></li>`
-    )
-    .join("");
-
-  // Values
-  $("quote").innerHTML = rich(D.values.quote);
-  $("valuesBody").innerHTML = paras(D.values.body);
-  $("valuesList").innerHTML = D.values.items
-    .map((v) => `<article class="value">${icon(v.icon)}<h3>${br(v.title)}</h3><p>${rich(v.body)}</p></article>`)
-    .join("");
-
-  // Contact
-  const C = D.contact;
-  $("contactLead").innerHTML = rich(C.lead);
-  $("contactSub").innerHTML = rich(C.sub);
-  $("contactName").textContent = P.name;
-  $("contactLinks").innerHTML = [
-    C.email && `<a href="mailto:${esc(C.email)}">${icon("mail")}${esc(C.email)}</a>`,
-    C.phone && `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, "").replace(/^0/, "+82"))}">${icon("phone")}${esc(C.phone)}</a>`,
-    ...(C.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`),
-  ].filter(Boolean).join("");
-  $("copy").textContent = `© ${new Date().getFullYear()} ${P.name} · PORTFOLIO`;
-
-  // Nav state + reveal on scroll
+  // Nav state
   const nav = $("nav");
   const onScroll = () => nav.classList.toggle("is-solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true });
@@ -233,12 +294,4 @@
     { rootMargin: "-45% 0px -50% 0px" }
   );
   ["about", "work", "fit", "values", "contact"].forEach((id) => spy.observe($(id)));
-  const io = new IntersectionObserver(
-    (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-    { threshold: 0.12 }
-  );
-  document.querySelectorAll(".timeline li, .book, .fit li, .value, .stat").forEach((el) => {
-    el.classList.add("reveal");
-    io.observe(el);
-  });
 })();
